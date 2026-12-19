@@ -78,6 +78,9 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:20px 16px 40px
 .edition h1{font-size:26px}.edition h2{font-size:19px;margin-top:22px;border-bottom:2px solid var(--orange);padding-bottom:3px}
 .edition table{font-size:13px}.edition th{color:#333;background:#eee}.edition td,.edition th{border:1px solid #ccc;padding:5px}
 .edition .small{color:#444}
+.edition>section{border:0;padding:0;margin:0 0 18px;background:none;box-shadow:none;border-radius:0}
+@media(max-width:700px){.edition .sign{grid-template-columns:1fr}.edition table.kv th{width:auto}}
+.cabprev{display:flex;gap:14px;align-items:center;margin-bottom:10px}.cabprev img{max-height:56px;max-width:160px}
 .draft{background:#fde8d8;color:#8a3a00;font-weight:800;text-align:center;padding:8px;border-radius:6px}
 .avis{border:2px solid #111;border-radius:6px;margin-top:28px;background:#fff;color:#111}
 .kit .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
@@ -579,7 +582,16 @@ const AIDE = [
       <li><b>Édition</b> : ouvre le document imprimable. « Imprimer ou enregistrer en PDF » produit le DUERP, la liste d’actions ou le PAPRIPACT, et l’avis d’accès à afficher.</li>
       <li><b>Transmission</b> : le DUERP est transmis au SPST à chaque mise à jour. Enregistrez la date, le destinataire et le justificatif (accusé, courriel). Un téléchargement ne vaut pas transmission.</li>
     </ol>
-    <p class="note">Les versions successives sont conservées au moins 40 ans (L. 4121-3-1). Le pilote les garde dans le navigateur : exportez et archivez chaque PDF ailleurs.</p>` },
+    <p class="note">Les versions successives sont conservées au moins 40 ans (L. 4121-3-1). Le pilote les garde dans le navigateur : exportez et archivez chaque PDF ailleurs.</p>
+    <h3>La page de garde</h3>
+    <p>Chaque édition commence par une page de garde : identité de la structure (raison sociale, SIRET, adresse, APE, effectif, établissements), numéro et date de la version, motif, validateur, date limite de la prochaine mise à jour annuelle à partir de 11 salariés (R. 4121-2), cartouche de signature de l’employeur. Vient ensuite l’historique des mises à jour.</p>
+    <p>Le cabinet (nom, mention, coordonnées, logo) se règle une fois dans <a href="#dossiers">Dossiers</a>. Pour chaque dossier, l’écran <a href="#parcours">Accompagnement</a> choisit la mention : « élaboré avec l’assistance de », « démarche accompagnée par » ou aucune. La version validée fige la page de garde telle qu’elle était.</p>
+    <h3>Remettre le DUERP au client</h3>
+    <table class="mini"><tr><th>Format</th><th>Usage</th><th>Limite</th></tr>
+      <tr><td><b>PDF</b> (« Imprimer ou enregistrer en PDF »)</td><td>Transmission officielle : signature de l’employeur, envoi au SPST, archivage 40 ans</td><td>Figé : toute modification passe par une nouvelle version</td></tr>
+      <tr><td><b>Version consultation</b> (fichier HTML)</td><td>Consultation sur poste ou téléphone, sans installer GUARDIAN ; imprimable</td><td>Modifiable avec un éditeur de texte : ce n’est pas une pièce de référence</td></tr>
+      <tr><td><b>Dossier</b> (export JSON, écran Dossiers)</td><td>Le client reprend son DUERP dans GUARDIAN ; réversibilité en fin de mission</td><td>Contient tout le dossier : à transmettre par un canal sûr</td></tr></table>
+    <p class="note">Le DUERP est le document de l’employeur. Si le cabinet conserve les versions pour son client, prévoyez dans le contrat la remise des versions (PDF et dossier) à la fin de la mission : le client doit pouvoir les présenter pendant 40 ans.</p>` },
 
   { id: 'obligations', t: 'Obligations et kit d’affichage', ecran: 'obligations', h: `
     <p>La liste dépend de l’effectif validé <b>et</b> du profil (régime, ERT, ERP avec catégorie, commune, école, crèche). Modifiez le profil dans la fiche structure : la liste se met à jour.</p>
@@ -909,6 +921,12 @@ const { MODELES } = MOD;
   norm();
   let storageOk = true;
   const saveIdx = () => localStorage.setItem(IDX, JSON.stringify(D));
+  // Cabinet (QSE NORD) : commun à tous les dossiers, sert à la page de garde
+  const CABK = 'guardian.cabinet.v1';
+  let CAB = readJ(CABK) || { nom: 'QSE NORD', mention: 'Formation et conseil en prévention des risques professionnels · Organisme certifié Qualiopi' };
+  const saveCab = () => { try { localStorage.setItem(CABK, JSON.stringify(CAB)); } catch { toast('Logo trop lourd pour le stockage du navigateur.'); } };
+  const ROLES = [['assiste', 'Élaboré avec l’assistance du cabinet'], ['accompagne', 'Démarche accompagnée par le cabinet'], ['aucun', 'Aucune mention du cabinet']];
+  const sameName = (a, b) => (a || '').toLowerCase().replace(/[^a-z0-9]/g, '') === (b || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   const save = () => {
     try {
       norm(); localStorage.setItem(DK(D.cur), JSON.stringify(S));
@@ -1176,7 +1194,10 @@ const { MODELES } = MOD;
       <td>${x.sites ? x.sites + ' site(s) · ' : ''}${x.risques} situation(s) · ${x.ver ? 'V' + x.ver : 'aucune version'}</td><td>${x.etapes}/${R.PARCOURS.length} étapes</td>
       <td>${x.id === D.cur ? '' : `<button data-act="dos-open" data-id="${x.id}">Ouvrir</button>`}<button data-act="dos-export" data-id="${x.id}">Exporter</button><button data-act="dos-del" data-id="${x.id}">Supprimer</button></td></tr>`).join('')}
     </tbody></table>
-    <div class="row"><button class="on" data-act="dos-new">+ Nouveau dossier</button><label class="btn">Importer une sauvegarde comme nouveau dossier<input type="file" id="impnew" accept=".json,application/json" hidden></label></div>`;
+    <div class="row"><button class="on" data-act="dos-new">+ Nouveau dossier</button><label class="btn">Importer une sauvegarde comme nouveau dossier<input type="file" id="impnew" accept=".json,application/json" hidden></label></div>
+    <section><h2>Votre cabinet sur les pages de garde</h2><div class="cabprev">${CAB.logo ? `<img src="${esc(CAB.logo)}" alt="Logo">` : ''}<div><b>${esc(CAB.nom)}</b><br><span class="small">${esc(CAB.mention || '')}</span><br><span class="small">${[CAB.adresse, CAB.tel, CAB.email, CAB.web].filter(Boolean).map(esc).join(' · ') || 'Coordonnées non renseignées'}</span></div></div>
+      <p class="small">Commun à tous les dossiers. Pour chaque dossier, la mention (« élaboré avec l’assistance de », « démarche accompagnée par » ou aucune) se règle dans l’écran Accompagnement. Sur votre propre DUERP, la mention s’efface d’elle-même si le nom est le même.</p>
+      <button data-act="cabinet">Modifier</button></section>`;
   };
 
   const parcHint = {
@@ -1197,7 +1218,8 @@ const { MODELES } = MOD;
     <section><h2>Mission</h2><div class="grid">
       <label>Référence de la mission<input data-mis="ref" value="${esc(m.ref)}"></label><label>Intervenant<input data-mis="intervenant" value="${esc(m.intervenant)}"></label>
       <label>Interlocuteur chez le client (fonction)<input data-mis="client" value="${esc(m.client)}"></label><label>Début<input type="date" data-mis="debut" value="${esc(m.debut)}"></label>
-    </div></section>
+      <label>Mention sur la page de garde<select data-mis="role">${ROLES.map(([k, t]) => `<option value="${k}" ${(m.role || 'assiste') === k ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
+    </div><p class="small">Cabinet : <b>${esc(CAB.nom)}</b> · <button data-act="cabinet">Modifier les informations du cabinet</button></p></section>
     <table class="stack"><thead><tr><th>Étape</th><th>Dans GUARDIAN</th><th>État</th><th>Date</th><th>Note</th></tr></thead><tbody>
     ${R.PARCOURS.map((x, i) => { const p = S.parcours[x.id] || {}; return `<tr><td><b>${i + 1}. ${esc(x.t)}</b><br><span class="small">${esc(x.d)}</span></td>
       <td class="small">${parcHint[x.id] ? esc(parcHint[x.id]()) : ''}${x.ecran ? `<br><a href="#${x.ecran}">Ouvrir</a>` : ''}</td>
@@ -1215,7 +1237,9 @@ const { MODELES } = MOD;
 
   // ---------- versions ----------
   function snapshot() {
-    return clone({ structure: S.structure, sites: S.sites, unites: S.unites, risques: S.risques, actions: S.actions, regime: reg() });
+    const role = S.mission.role || 'assiste';
+    return clone({ structure: S.structure, sites: S.sites, unites: S.unites, risques: S.risques, actions: S.actions, regime: reg(),
+      cabinet: role === 'aucun' ? null : CAB, mission: { role, intervenant: S.mission.intervenant || '', ref: S.mission.ref || '' } });
   }
   function diffHTML(a, b) {
     const ma = new Map(a.risques.map(x => [x.id, x])), mb = new Map(b.risques.map(x => [x.id, x]));
@@ -1244,11 +1268,8 @@ const { MODELES } = MOD;
   function editionHTML(snap, v) {
     const r = snap.regime, st = snap.structure;
     const un = id => snap.unites.find(u => u.id === id)?.nom || '—';
-    return `<div class="print-bar"><a class="btn" href="#versions">Retour</a><button class="on" data-act="print">Imprimer ou enregistrer en PDF</button></div>
-    <article class="edition">${v ? '' : '<p class="draft">BROUILLON NON VALIDÉ · ne vaut pas édition du DUERP</p>'}
-      <h1>Document unique d’évaluation des risques professionnels</h1>
-      <p><b>${esc(st.nom || '—')}</b> · SIRET ${esc(st.siret || '—')} · ${esc(st.adresse || '')} ${esc(st.cp || '')} ${esc(st.commune || '')}</p>
-      <p>${v ? `Version ${v.num} validée le ${fmt(v.date)} par ${esc(v.auteur)}. Motif : ${esc(v.motif)}.` : 'Brouillon édité le ' + fmt(today()) + '.'} Effectif applicable : ${r.eff ?? 'non validé'}. ${esc(r.label)}.</p>
+    return `<div class="print-bar"><a class="btn" href="#versions">Retour</a><button class="on" data-act="print">Imprimer ou enregistrer en PDF</button><button data-act="consult-html" data-num="${v ? v.num : ''}">Télécharger la version consultation</button></div>
+    <article class="edition">${coverHTML(snap, v)}
       <h2>Méthode</h2><p>Évaluation de la situation actuelle par unité de travail, avec les mesures réellement en place. Cotation gravité (G) × probabilité (P), de 1 à 4 chacune. Niveaux : 1 à 3 faible, 4 à 6 modéré, 8 et 9 élevé, 12 et 16 critique. Toute gravité 4 fait l’objet d’une revue motivée. Une information inconnue est signalée comme point à instruire.</p>
       ${[...snap.unites].sort((a, b) => (snap.sites || []).findIndex(x => x.id === a.site) - (snap.sites || []).findIndex(x => x.id === b.site)).map((u, i, arr) => `${u.site && u.site !== arr[i - 1]?.site ? `<h2 class="site">Établissement : ${esc((snap.sites || []).find(x => x.id === u.site)?.nom || '')}</h2>` : ''}<h2>${esc(u.nom)}</h2><p class="small">${esc(u.desc)}</p><table><thead><tr><th>Situation dangereuse</th><th>Dommage</th><th>Exposition</th><th>Mesures existantes</th><th>G</th><th>P</th><th>Niveau</th></tr></thead><tbody>
         ${snap.risques.filter(x => x.unite === u.id).map(x => { const c = R.cotation(x.G, x.P); return `<tr><td>${esc(x.situation)}<br><i>${esc(x.famille)}${x.statut !== 'Présent' ? ' · ' + esc(x.statut) : ''}</i></td><td>${esc(x.dommage)}</td><td>${esc(x.exposition)}</td><td>${(x.mesures || []).map(m => esc(m.texte) + ' (' + esc(m.etat.toLowerCase()) + ')').join('<br>')}</td><td>${esc(x.G || '—')}</td><td>${esc(x.P || '—')}</td><td>${c ? c.s + ' ' + c.l : '—'}</td></tr>`; }).join('') || '<tr><td colspan="7">Aucune situation évaluée.</td></tr>'}
@@ -1259,6 +1280,57 @@ const { MODELES } = MOD;
       </tbody></table>
       <section class="avis"><h2>Avis d’accès au document unique</h2><p>Le document unique d’évaluation des risques professionnels de ${esc(st.nom || 'l’entreprise')} est tenu à la disposition des travailleurs, des anciens travailleurs pour les versions en vigueur pendant leur période d’activité, ${st.cse === 'Oui' ? 'des membres du CSE, ' : ''}du service de prévention et de santé au travail, de l’inspection du travail et des autres destinataires prévus par l’article R. 4121-4 du Code du travail.</p><p>Pour le consulter, s’adresser à : ____________________ · Lieu de consultation : ____________________</p><p class="small">Avis à afficher à une place convenable et aisément accessible, au même emplacement que le règlement intérieur s’il existe.</p></section>
     </article>`;
+  }
+  function coverHTML(snap, v) {
+    const r = snap.regime, st = snap.structure, sites = snap.sites || [];
+    const mis = snap.mission || { role: S.mission.role || 'assiste', intervenant: S.mission.intervenant, ref: S.mission.ref };
+    let cab = 'cabinet' in snap ? snap.cabinet : (mis.role === 'aucun' ? null : CAB);
+    if (cab && sameName(cab.nom, st.nom)) cab = { ...cab, self: true };
+    const d = v ? v.date : today();
+    const next = r.eff >= 11 ? (() => { const x = new Date(d); x.setFullYear(x.getFullYear() + 1); return x.toISOString().slice(0, 10); })() : null;
+    const hist = S.versions.filter(x => !v || x.num <= v.num);
+    const contacts = cab ? [cab.adresse, cab.tel, cab.email, cab.web].filter(Boolean).map(esc).join(' · ') : '';
+    const kv = (k, x) => x ? `<tr><th>${k}</th><td>${x}</td></tr>` : '';
+    return `<section class="cover">${v ? '' : '<p class="draft">BROUILLON NON VALIDÉ · ne vaut pas édition du DUERP</p>'}
+      ${cab ? `<div class="cab">${cab.logo ? `<img src="${esc(cab.logo)}" alt="">` : ''}<div><b>${esc(cab.nom)}</b>${cab.mention ? `<br><span>${esc(cab.mention)}</span>` : ''}</div></div>` : ''}
+      <p class="kicker">Document unique d’évaluation des risques professionnels</p>
+      <h1 class="ctitle">${esc(st.nom || 'Structure à renseigner')}</h1>
+      ${st.activite ? `<p class="csub">${esc(st.activite)}</p>` : ''}
+      <table class="kv">${kv('SIRET', esc(st.siret || ''))}${kv('Adresse', esc([st.adresse, [st.cp, st.commune].filter(Boolean).join(' ')].filter(Boolean).join(', ')))}${kv('Code APE', esc(st.ape || ''))}
+        ${kv('Effectif applicable', String(r.eff ?? 'non validé'))}${sites.length ? kv('Établissements', sites.map(s => esc(s.nom) + (s.commune ? ' (' + esc(s.commune) + ')' : '')).join('<br>')) : ''}
+        ${kv('Unités de travail', String(snap.unites.length))}${kv('Situations évaluées', String(snap.risques.length))}</table>
+      <div class="vbox"><p class="vnum">${v ? 'Version ' + v.num : 'Brouillon'} · mise à jour du ${fmt(d)}</p>
+        ${v ? `<p>Motif : ${esc(v.motif)} · validée par ${esc(v.auteur)}</p>` : '<p>Non validé par l’employeur.</p>'}
+        <p class="small">${next ? `Mise à jour annuelle au plus tard le ${fmt(next)} (effectif d’au moins 11 salariés, art. R. 4121-2), et ` : 'Mise à jour '}lors de toute décision d’aménagement important modifiant les conditions de santé, de sécurité ou de travail, ou de toute information supplémentaire sur un risque.</p></div>
+      ${cab && !cab.self ? `<div class="by"><p><b>${mis.role === 'accompagne' ? 'Démarche accompagnée par' : 'Élaboré avec l’assistance de'} ${esc(cab.nom)}</b>${mis.intervenant ? ' · intervenant : ' + esc(mis.intervenant) : ''}${mis.ref ? ' · référence ' + esc(mis.ref) : ''}</p>${contacts ? `<p class="small">${contacts}</p>` : ''}</div>` : ''}
+      <div class="sign"><div>Pour l’employeur<br>Nom et qualité :</div><div>Date :</div><div>Signature :</div></div>
+      <p class="small resp">L’employeur évalue les risques et tient ce document à jour sous sa responsabilité (art. L. 4121-1 à L. 4121-3 du Code du travail).${cab && !cab.self ? ' L’intervention du cabinet ne transfère pas cette responsabilité.' : ''} Chaque version est conservée au moins 40 ans (art. L. 4121-3-1).</p>
+    </section>
+    <section class="histo"><h2>Historique des mises à jour</h2><table><thead><tr><th>Version</th><th>Date</th><th>Motif</th><th>Validée par</th><th>Consultations et avis</th></tr></thead><tbody>
+      ${hist.map(x => `<tr><td>V${x.num}</td><td>${fmt(x.date)}</td><td>${esc(x.motif)}</td><td>${esc(x.auteur)}</td><td>${esc(x.consult || '—')}</td></tr>`).join('')}${v ? '' : `<tr><td>Brouillon</td><td>${fmt(today())}</td><td colspan="3">En cours, non validé</td></tr>`}
+    </tbody></table></section>`;
+  }
+  const EDCSS = `body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f4f4f2;color:#111;line-height:1.45}
+.bar{background:#20303f;color:#fff;padding:10px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:14px}.bar button{font:inherit;padding:6px 12px;border-radius:6px;border:0;background:#d9661f;color:#fff;cursor:pointer}
+.edition{background:#fff;max-width:1000px;margin:20px auto;padding:28px;border:1px solid #ddd;border-radius:8px}
+h1{font-size:26px}h2{font-size:19px;margin-top:22px;border-bottom:2px solid #d9661f;padding-bottom:3px}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #ccc;padding:5px;text-align:left;vertical-align:top}th{background:#eee}
+@media(max-width:700px){.edition{margin:0;padding:12px;border-radius:0}table{display:block;overflow-x:auto}.sign{grid-template-columns:1fr}.bar{flex-direction:column;align-items:flex-start}}
+.small{font-size:12px;color:#444}.draft{background:#fde8d8;color:#8a3a00;font-weight:800;text-align:center;padding:8px;border-radius:6px}
+${''}`;
+  const COVERCSS = `.cover{display:flex;flex-direction:column;gap:14px;min-height:900px}.cab{display:flex;gap:14px;align-items:center;border-bottom:3px solid #d9661f;padding-bottom:12px}.cab img{max-height:70px;max-width:180px}.cab b{font-size:20px;color:#20303f}.cab span{font-size:13px;color:#555}
+.kicker{margin:40px 0 0;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:#d9661f;font-size:14px}.ctitle{font-size:34px;margin:0;color:#20303f}.csub{margin:0;font-size:16px;color:#333}
+table.kv{width:auto;min-width:60%}table.kv th{width:190px}.vbox{border:2px solid #20303f;border-radius:8px;padding:12px 16px}.vbox p{margin:4px 0}.vnum{font-size:20px;font-weight:800;color:#20303f}
+.by{background:#f6efe6;border-radius:8px;padding:10px 14px}.by p{margin:3px 0}.sign{display:grid;grid-template-columns:2fr 1fr 1.5fr;gap:12px;margin-top:auto}.sign div{border:1px solid #999;min-height:80px;padding:6px;font-size:13px}.resp{margin:0}
+@media print{.bar{display:none}.edition{border:0;margin:0;padding:0;max-width:none}.cover{min-height:auto;break-after:page}tr{break-inside:avoid}.avis{break-before:page}body{background:#fff}}`;
+  function consultFile(v) {
+    const art = $('#main .edition');
+    if (!art) return;
+    const st = (v ? v.snap : snapshot()).structure;
+    const name = `DUERP_${(st.nom || 'structure').replace(/[^\p{L}\p{N}]+/gu, '_')}_${v ? 'V' + v.num : 'brouillon'}_${stamp()}.html`;
+    const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc('DUERP · ' + (st.nom || ''))}</title><style>${EDCSS}${COVERCSS}</style></head><body>
+<div class="bar"><span>Version consultation · lecture seule · générée le ${fmt(today())}. La version de référence est celle validée et signée par l’employeur.</span><button onclick="print()">Imprimer</button></div>
+${art.outerHTML}</body></html>`;
+    download(name, html, 'text/html');
   }
   function affichageHTML() {
     const st = S.structure, n = v => v ? esc(v) : '<span class="blank">à compléter</span>';
@@ -1395,6 +1467,19 @@ const { MODELES } = MOD;
       if (['Décidée', 'En cours'].includes(d.etat) && !(d.pilote && d.echeance)) return 'Une action décidée exige un pilote et une échéance.';
       if (id) Object.assign(a, d); else S.actions.push({ id: uid(), ...d });
     }, id && (() => { S.actions = S.actions.filter(x => x.id !== id); }));
+  }
+
+  function cabinetForm() {
+    openForm('Cabinet affiché sur les pages de garde', `<div class="grid">${field('Nom', 'nom', CAB.nom, 'required')}${field('Mention sous le nom', 'mention', CAB.mention)}
+      ${field('Adresse', 'adresse', CAB.adresse)}${field('Téléphone', 'tel', CAB.tel)}${field('Courriel', 'email', CAB.email, 'type="email"')}${field('Site internet', 'web', CAB.web)}</div>
+      <label>Logo (PNG, JPEG ou SVG, 200 Ko maximum)<input type="file" id="cablogo" accept="image/png,image/jpeg,image/svg+xml"></label>
+      <input type="hidden" name="logo" value="${esc(CAB.logo || '')}"><p id="cablogoinfo" class="small">${CAB.logo ? 'Logo enregistré.' : 'Aucun logo.'}</p>
+      ${CAB.logo ? '<label class="inline"><input type="checkbox" name="nologo"> Retirer le logo</label>' : ''}
+      <p class="small">Ces informations sont imprimées sur la page de garde. Une version déjà validée garde le cabinet tel qu’il était à sa validation.</p>`, f => {
+      if (!val(f, 'nom')) return 'Indiquer le nom du cabinet.';
+      CAB = { nom: val(f, 'nom'), mention: val(f, 'mention'), adresse: val(f, 'adresse'), tel: val(f, 'tel'), email: val(f, 'email'), web: val(f, 'web'), logo: f.elements.nologo?.checked ? '' : val(f, 'logo') };
+      saveCab();
+    });
   }
 
   function publishForm() {
@@ -1681,6 +1766,7 @@ const { MODELES } = MOD;
     $('#nav [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
     if (h.startsWith('aide-')) document.getElementById('a-' + h.slice(5))?.scrollIntoView();
   }
+  { const sty = document.createElement('style'); sty.textContent = COVERCSS.replace(/\.cover\{/, '.edition .cover{'); document.head.append(sty); }
   let toastT;
   function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 4000); }
 
@@ -1715,6 +1801,8 @@ const { MODELES } = MOD;
     else if (act === 'siret') lookupSiret();
     else if (act === 'commune') lookupCommune();
     else if (act === 'print') window.print();
+    else if (act === 'consult-html') consultFile(b.dataset.num ? S.versions.find(x => x.num === +b.dataset.num) : null);
+    else if (act === 'cabinet') cabinetForm();
     else if (act === 'export') download(`GUARDIAN_${stamp()}.json`, JSON.stringify(S, null, 1), 'application/json');
     else if (act === 'csv-actions') {
       const rows = [['Action', 'Principe', 'Pilote', 'Échéance', 'Coût', 'Indicateur', 'État', 'Risques'], ...S.actions.map(a => [a.titre, a.principe, a.pilote, a.echeance, a.cout, a.indicateur, a.etat, (a.risques || []).map(id => S.risques.find(x => x.id === id)?.situation).filter(Boolean).join(' | ')])];
@@ -1747,6 +1835,11 @@ const { MODELES } = MOD;
     const t = e.target;
     if (t.matches('[data-sitef]')) { siteF = t.value; render(); return; }
     if (t.dataset.mis) { S.mission[t.dataset.mis] = t.value; save(); return; }
+    if (t.id === 'cablogo' && t.files[0]) {
+      const fl = t.files[0], info = $('#cablogoinfo');
+      if (fl.size > 200 * 1024) { info.textContent = 'Fichier trop lourd (200 Ko maximum).'; t.value = ''; return; }
+      const rd = new FileReader(); rd.onload = () => { t.form.elements.logo.value = rd.result; info.textContent = 'Nouveau logo prêt : enregistrez.'; }; rd.readAsDataURL(fl); return;
+    }
     if (t.dataset.parc) { (S.parcours[t.dataset.parc] ||= {})[t.dataset.k] = t.value; save(); if (t.dataset.k === 'etat') render(); return; }
     if (t.id === 'impnew' && t.files[0]) { t.files[0].text().then(txt => { let d; try { d = JSON.parse(txt); } catch { return toast('Fichier illisible.'); } if (d?.schema !== 1 || !Array.isArray(d.risques)) return toast('Ce fichier n’est pas une sauvegarde GUARDIAN.'); newDossier(d.structure?.nom || t.files[0].name.replace(/\.json$/i, ''), { ...blank(), ...d }); toast('Dossier importé.'); }); return; }
     if (t.dataset.obl) { (S.obligations[t.dataset.obl] ||= {}).etat = t.value; save(); }
