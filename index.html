@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#20303f">
+<title>GUARDIAN · pilote DUERP</title>
+<meta name="description" content="GUARDIAN, pilote QSE NORD : fiche structure, personnel, matériel, document unique d'évaluation des risques, plan d'actions et obligations selon l'effectif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#10171e);--card:light-dark(#fff,#18222c);--ink:light-dark(#18232d,#eef1f3);--mute:light-dark(#4c5a66,#a9b5bf);--rule:light-dark(#d5dade,#33414d);--slate:#20303f;--orange:#c9601c;--gold:#d2a64a;--red:#b3261e;--green:#2e7d4f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--orange)}
+.top{background:var(--slate);color:#fff;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:14px max(4vw,16px)}
+.brand{color:#fff;text-decoration:none;font-size:20px;font-weight:700}.brand b{color:var(--gold);margin-right:6px}
+.pill{font-size:13px;color:#d9e0e5}
+.demo{margin:0;background:var(--orange);color:#fff;text-align:center;font-weight:700;padding:6px}
+#nav{display:flex;gap:2px;background:var(--card);border-bottom:1px solid var(--rule);padding:0 max(4vw,16px);position:sticky;top:0;z-index:5}
+.scroll{overflow-x:auto}
+#nav a{flex:none;padding:13px 12px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+#nav a[aria-current]{border-color:var(--orange);color:var(--orange)}
+main{max-width:1240px;margin:auto;padding:20px max(4vw,16px) 60px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:8px 0 14px}
+h2{font-size:22px;margin:0 0 10px}h3{font-size:17px;margin:12px 0 4px}
+section{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:18px;margin:16px 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;background:var(--slate);color:#fff;border:0}
+.hero h1{color:#fff}.hero p{color:#d9e0e5}.eyebrow{color:var(--gold)!important;font-weight:600;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpis.row3{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:14px 0}
+.kpi{display:block;background:var(--card);color:var(--ink);border-radius:10px;padding:14px;text-decoration:none;border-bottom:3px solid var(--gold)}
+.kpi b{display:block;font-size:30px;line-height:1.1}.kpi span{color:var(--mute);font-size:14px}
+.alerts{list-style:none;padding:0;margin:0}
+.alerts li{border-left:5px solid var(--gold);padding:8px 12px;margin:6px 0;background:var(--bg);border-radius:6px}
+.alerts li.red{border-color:var(--red)}.alerts li.orange{border-color:var(--orange)}
+.alerts a{color:var(--ink);text-decoration:none}
+.ok{color:var(--green);font-weight:600}
+.small,small{color:var(--mute);font-size:14px}small{display:block}
+.note{background:var(--bg);border-radius:8px;padding:10px 12px}
+.err{color:var(--red);font-weight:600;min-height:1em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:4px 16px}
+label{display:block;font-weight:600;font-size:15px;margin:8px 0}
+input,select,textarea,button,.btn{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:9px 11px;min-height:44px;max-width:100%}
+input,select,textarea{width:100%;display:block;margin-top:4px;font-weight:400}
+input[type=checkbox],input[type=radio]{width:auto;display:inline;min-height:0;margin:0 4px 0 0}
+button,.btn{cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin:6px 6px 0 0;text-decoration:none;font-weight:600}
+button:hover,.btn:hover{border-color:var(--orange)}
+button.on,.btn.on{background:var(--orange);border-color:var(--orange);color:#fff}
+button.danger{color:var(--red);margin-right:auto}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.row input{flex:1 1 220px;width:auto;margin:6px 0 0}
+.row.end{justify-content:flex-end}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td button{margin:0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 7px;border-radius:20px;background:var(--bg);border:1px solid var(--rule)}
+.tag.red{color:#fff;background:var(--red);border-color:var(--red)}.tag.orange{color:var(--orange);border-color:var(--orange)}.tag.gold{border-color:var(--gold)}.tag.green{color:#fff;background:var(--green);border-color:var(--green)}
+.lvl{display:inline-block;font-weight:700;padding:2px 8px;border-radius:6px;font-size:14px}
+.lvl.fai{background:light-dark(#e3efe7,#1f3a2a)}.lvl.mod{background:light-dark(#fbefc9,#4a3d14)}.lvl.ele{background:#e07a2e;color:#fff}.lvl.cri{background:var(--red);color:#fff}.lvl.none{background:var(--bg);color:var(--mute);font-weight:600}
+fieldset{border:1px solid var(--rule);border-radius:10px;margin:12px 0;padding:8px 12px}legend{font-weight:700;padding:0 6px}
+.chk{font-weight:400;display:flex;align-items:flex-start;gap:6px}
+.trow{display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr auto;gap:6px;align-items:center;margin:6px 0}
+.trow.m{grid-template-columns:3fr 1fr auto}.trow input,.trow select{margin:0}.trow button{margin:0}
+.scr{display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.seg{display:flex;gap:10px}.seg label{font-weight:400;margin:0;display:flex;align-items:center;min-height:44px}.scr input{margin:0}
+dialog{width:min(860px,96vw);max-height:92vh;border:0;border-radius:14px;padding:0;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,15,20,.55)}
+dialog form{padding:20px}.dbody{max-height:68vh;overflow:auto;padding-right:4px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--slate);color:#fff;padding:10px 16px;border-radius:8px;max-width:90vw;z-index:20}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:20px 16px 40px}
+.diff ul{margin:4px 0 8px}
+.print-bar{display:flex;gap:6px;margin-bottom:12px}
+.edition{background:#fff;color:#111;padding:28px;border-radius:8px;border:1px solid var(--rule)}
+.edition h1{font-size:26px}.edition h2{font-size:19px;margin-top:22px;border-bottom:2px solid var(--orange);padding-bottom:3px}
+.edition table{font-size:13px}.edition th{color:#333;background:#eee}.edition td,.edition th{border:1px solid #ccc;padding:5px}
+.edition .small{color:#444}
+.draft{background:#fde8d8;color:#8a3a00;font-weight:800;text-align:center;padding:8px;border-radius:6px}
+.avis{border:2px solid #111;border-radius:6px;margin-top:28px;background:#fff;color:#111}
+.kit .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.kit .cards div{border:2px solid #111;border-radius:8px;padding:12px}.kit h2{border:0;margin-top:0}
+.kit .big{font-size:20px;font-weight:700}.blank{display:inline-block;min-width:160px;border-bottom:1px dotted #555;color:#888;font-style:italic}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0}
+.trow,.trow.m{grid-template-columns:1fr 1fr}.scr{grid-template-columns:1fr}}
+@media print{.top,nav,footer,.print-bar,.demo,#toast{display:none!important}body{background:#fff}main{padding:0;max-width:none}.edition{border:0;padding:0}.edition table{page-break-inside:auto}.edition tr{break-inside:avoid}.avis{break-before:page}}
+/* aide */
+.helpbtn{float:right;margin-top:6px;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;font-size:14px;text-decoration:none;color:var(--orange);background:var(--card)}
+.helpbtn:hover{border-color:var(--orange)}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px;margin:12px 0}
+.toc a{padding:8px 10px;font-weight:500;border:1px solid var(--rule);border-radius:8px;text-decoration:none;color:inherit;background:var(--card)}
+.toc a[aria-current]{border-color:var(--orange);color:var(--orange)}
+.aide{scroll-margin-top:56px}.aide h3{margin:18px 0 6px;font-size:17px}
+.aide li{margin:4px 0}.steps li{margin:8px 0}
+table.mini{border-collapse:collapse;margin:8px 0;width:100%}
+table.mini th,table.mini td{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+.matrice td{text-align:center}
+.faq dt{font-weight:600;margin-top:12px}.faq dd{margin:4px 0 0 0}
+@media print{.helpbtn,.toc{display:none}}
+@media (max-width:640px){table.mini{display:block;overflow-x:auto;font-size:14px}.matrice .small{display:none}.helpbtn{float:none;display:inline-block;margin-bottom:6px}}
+.prop{border:1px solid var(--rule);border-radius:8px;padding:8px 10px;margin:8px 0}.prop textarea{width:100%;margin:6px 0}
+.hd{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn-install{background:var(--orange);color:#fff;border:0;cursor:pointer;font:inherit;font-weight:600}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GUARDIAN">
+</head>
+<body>
+<header class="top"><a href="#accueil" class="brand"><b>QSE NORD</b> GUARDIAN</a><span class="hd"><button id="install" class="pill btn-install" hidden>Installer l’application</button><span class="pill">Pilote · données stockées dans ce navigateur</span></span></header>
+<p id="demo" class="demo" hidden>DÉMONSTRATION · données fictives</p>
+<nav id="nav" class="scroll" aria-label="Sections"></nav>
+<main id="main"><p>Chargement…</p><noscript>GUARDIAN nécessite JavaScript.</noscript></main>
+<dialog id="dlg"></dialog>
+<p id="toast" role="status" hidden></p>
+<footer>GUARDIAN · pilote lot 1 · QSE NORD. Outil d’aide : l’employeur reste responsable de l’évaluation, des décisions et de la diffusion.</footer>
+<script>
+"use strict";
+const R = (() => {
+// Référentiel métier du pilote GUARDIAN (lot 1 : socle + DUERP).
+// Chaque règle porte sa source. Les références marquées confirm:true restent à vérifier avant mise en service.
+
+const FAMILIES = [
+  'Chutes de plain-pied et circulation',
+  'Chutes de hauteur',
+  'Manutention manuelle et postures',
+  'Manutention mécanique et engins',
+  'Route et déplacements professionnels',
+  'Machines et outils',
+  'Électricité et autres énergies',
+  'Incendie et explosion',
+  'Produits chimiques, poussières, fumées',
+  'Agents biologiques',
+  'Bruit',
+  'Vibrations',
+  'Chaleur, froid, épisodes de chaleur intense',
+  'Rayonnements',
+  'Écrans et travail sédentaire',
+  'Charge de travail, organisation, violences (RPS)',
+  'Travail isolé',
+  'Entreprises extérieures et coactivité',
+];
+
+const EXPO = ['Moins d’un jour par mois', 'Un à trois jours par mois', 'Un à quatre jours par semaine', 'Chaque jour travaillé'];
+
+const GDESC = {
+  1: 'Effet mineur réversible, sans arrêt attendu',
+  2: 'Soins ou arrêt court, sans séquelle durable attendue',
+  3: 'Atteinte grave, arrêt prolongé ou séquelle possible',
+  4: 'Décès ou atteinte irréversible majeure',
+};
+const PDESC = {
+  1: 'Exceptionnel, cumul de circonstances inhabituelles',
+  2: 'Possible mais peu vraisemblable en situation habituelle',
+  3: 'Survenue crédible sans événement exceptionnel',
+  4: 'Survenue attendue à court terme si rien ne change',
+};
+
+const LEVELS = {
+  faible: 'Maintenir et contrôler.',
+  'modéré': 'Planifier une amélioration.',
+  'élevé': 'Décider rapidement des mesures et examiner les protections provisoires.',
+  critique: 'Alerter immédiatement le responsable et examiner la mise en sécurité avant poursuite.',
+};
+
+// Matrice QSE NORD : S = G × P, scores possibles 1, 2, 3, 4, 6, 8, 9, 12, 16.
+function cotation(G, P) {
+  G = +G; P = +P;
+  if (!G || !P) return null;
+  const s = G * P;
+  const l = s <= 3 ? 'faible' : s <= 6 ? 'modéré' : s <= 9 ? 'élevé' : 'critique';
+  return { s, l, g4: G === 4 };
+}
+
+const MESURE_ETATS = ['Inconnu', 'Absent', 'Partiel', 'Vérifié'];
+const RISQUE_STATUTS = ['Présent', 'À vérifier', 'Hors périmètre motivé'];
+
+const ACTION_ETATS = ['À arbitrer', 'Décidée', 'En cours', 'Réalisée à contrôler', 'Efficace', 'À reprendre', 'Refus motivé'];
+const ACTION_CLOSED = ['Efficace', 'Refus motivé'];
+
+// Code du travail, L. 4121-2
+const PRINCIPES = [
+  'Éviter les risques',
+  'Évaluer les risques qui ne peuvent pas être évités',
+  'Combattre les risques à la source',
+  'Adapter le travail à l’homme',
+  'Tenir compte de l’évolution de la technique',
+  'Remplacer ce qui est dangereux',
+  'Planifier la prévention',
+  'Privilégier la protection collective',
+  'Donner les instructions appropriées',
+];
+
+// Types de titres du personnel. months : durée proposée, avec sa source. Aucune durée n'est inventée.
+const TITRES = [
+  { t: 'Visite d’information et de prévention / suivi médical', months: null },
+  { t: 'Suivi individuel renforcé', months: null },
+  { t: 'SST : maintien et actualisation des compétences', months: 24, src: 'Référentiel INRS : MAC tous les 24 mois' },
+  { t: 'Formation incendie / équipier de première intervention', months: null },
+  { t: 'Habilitation électrique', months: null },
+  { t: 'CACES', months: null },
+  { t: 'Autorisation de conduite', months: null },
+  { t: 'Permis de conduire (catégorie et validité)', months: null },
+  { t: 'Formation radioprotection', months: null },
+  { t: 'Autre formation ou habilitation', months: null },
+];
+
+// Obligations selon l'effectif ET la nature de la structure. Liste de travail à vérifier
+// (Entreprendre Service-Public F23106, F31415, F1784 ; Légifrance) avant mise en service.
+// g : groupe · p : seuil d'effectif (0 = sans seuil) · only : 'prive' ou 'public' · confirm : référence à vérifier.
+const GROUPES = ['Employeur', 'Lieu de travail (ERT)', 'Établissement recevant du public (ERP)', 'Collectivité employeur', 'Accueil d’enfants', 'Commune : compétences du maire'];
+const OBLIGATIONS = [
+  { id: 'a-insp', g: 'Employeur', p: 1, cat: 'Affichage', lib: 'Inspection du travail, SPST et services de secours d’urgence : adresse et téléphone', ref: 'D. 4711-1' },
+  { id: 'a-duerp', g: 'Employeur', p: 1, cat: 'Affichage', lib: 'Avis indiquant les modalités d’accès au DUERP', ref: 'R. 4121-4' },
+  { id: 'a-tabac', g: 'Employeur', p: 1, cat: 'Affichage', lib: 'Interdiction de fumer et de vapoter', ref: 'Code de la santé publique' },
+  { id: 'a-hor', g: 'Employeur', p: 1, only: 'prive', cat: 'Affichage', lib: 'Horaires collectifs de travail', ref: 'L. 3171-1' },
+  { id: 'a-cc', g: 'Employeur', p: 1, only: 'prive', cat: 'Information', lib: 'Convention collective applicable', ref: 'R. 2262-3' },
+  { id: 'a-egal', g: 'Employeur', p: 1, only: 'prive', cat: 'Information', lib: 'Égalité de rémunération femmes-hommes', ref: 'R. 3221-2' },
+  { id: 'a-harc', g: 'Employeur', p: 1, only: 'prive', cat: 'Information', lib: 'Harcèlement moral et sexuel, voies de recours, contacts', ref: 'L. 1152-4, L. 1153-5' },
+  { id: 'a-disc', g: 'Employeur', p: 1, only: 'prive', cat: 'Information', lib: 'Lutte contre les discriminations', ref: 'À confirmer', confirm: true },
+  { id: 'a-cp', g: 'Employeur', p: 1, only: 'prive', cat: 'Information', lib: 'Période de prise des congés et ordre des départs', ref: 'D. 3141-5 et 6' },
+  { id: 'a-repos', g: 'Employeur', p: 1, only: 'prive', cat: 'Affichage', lib: 'Jour de repos hebdomadaire s’il n’est pas le dimanche', ref: 'À confirmer', confirm: true },
+  { id: 'd-rup', g: 'Employeur', p: 1, only: 'prive', cat: 'Document', lib: 'Registre unique du personnel', ref: 'L. 1221-13' },
+  { id: 'd-duerp', g: 'Employeur', p: 1, cat: 'Document', lib: 'DUERP et liste des actions de prévention, révision sur événement', ref: 'L. 4121-3-1, R. 4121-2' },
+  { id: 'd-fiche', g: 'Employeur', p: 1, only: 'prive', cat: 'Document', lib: 'Fiche d’entreprise établie par le SPST : la recevoir, la conserver, s’en servir pour le DUERP', ref: 'R. 4624-46 à R. 4624-50', cond: 'Établie par le SPST dans l’année qui suit l’adhésion, puis mise à jour' },
+  { id: 'd-ep', g: 'Employeur', p: 1, only: 'prive', cat: 'Document', lib: 'Entretien professionnel tous les deux ans', ref: 'L. 6315-1' },
+  { id: 'a-elec', g: 'Employeur', p: 11, only: 'prive', cat: 'Information', lib: 'Organisation des élections du CSE', ref: 'L. 2314-4' },
+  { id: 'a-elus', g: 'Employeur', p: 11, only: 'prive', cse: true, cat: 'Affichage', lib: 'Liste des élus du CSE et référent harcèlement du CSE', ref: 'L. 2314-1, affichage à confirmer', confirm: true },
+  { id: 'd-maj', g: 'Employeur', p: 11, cat: 'Document', lib: 'Mise à jour au moins annuelle du DUERP', ref: 'R. 4121-2' },
+  { id: 'd-cse', g: 'Employeur', p: 11, only: 'prive', cat: 'Document', lib: 'Mise en place du CSE', ref: 'L. 2311-2', cond: 'Seuil de 11 atteint pendant 12 mois consécutifs' },
+  { id: 'd-fichecse', g: 'Employeur', p: 11, only: 'prive', cse: true, cat: 'Document', lib: 'Présentation de la fiche d’entreprise au CSE', ref: 'R. 4624-46 à R. 4624-50, article exact à confirmer', confirm: true },
+  { id: 'd-regq', g: 'Employeur', p: 11, max: 49, only: 'prive', cse: true, cat: 'Document', lib: 'Registre des questions du CSE', ref: 'Entreprises de moins de 50 salariés' },
+  { id: 'd-dgi', g: 'Employeur', p: 11, only: 'prive', cse: true, cat: 'Document', lib: 'Registre des dangers graves et imminents', ref: 'D. 4132-1' },
+  { id: 'a-ri', g: 'Employeur', p: 50, only: 'prive', cat: 'Information', lib: 'Règlement intérieur', ref: 'L. 1311-2, R. 1321-1', cond: 'Seuil atteint pendant 12 mois consécutifs' },
+  { id: 'a-index', g: 'Employeur', p: 50, only: 'prive', cat: 'Information', lib: 'Index de l’égalité professionnelle, publication', ref: 'L. 1142-8' },
+  { id: 'a-alerte', g: 'Employeur', p: 50, cat: 'Information', lib: 'Procédure interne de signalement des lanceurs d’alerte', ref: 'À confirmer, seuils différents pour les collectivités', confirm: true },
+  { id: 'd-papri', g: 'Employeur', p: 50, only: 'prive', cat: 'Document', lib: 'PAPRIPACT', ref: 'L. 4121-3-1' },
+  { id: 'd-bdese', g: 'Employeur', p: 50, only: 'prive', cat: 'Document', lib: 'BDESE', ref: 'L. 2312-18' },
+  { id: 'd-part', g: 'Employeur', p: 50, only: 'prive', cat: 'Document', lib: 'Accord de participation', ref: 'À confirmer', confirm: true },
+  { id: 'd-egapro', g: 'Employeur', p: 50, only: 'prive', cat: 'Document', lib: 'Égalité professionnelle : accord ou plan d’action', ref: 'À confirmer', confirm: true },
+  { id: 'a-refh', g: 'Employeur', p: 250, only: 'prive', cat: 'Information', lib: 'Référent harcèlement désigné par l’employeur', ref: 'L. 1153-5-1' },
+  { id: 'a-refhand', g: 'Employeur', p: 250, only: 'prive', cat: 'Information', lib: 'Référent handicap', ref: 'L. 5213-6-1' },
+  { id: 'd-cssct', g: 'Employeur', p: 300, only: 'prive', cat: 'Document', lib: 'Commission santé, sécurité et conditions de travail', ref: 'L. 2315-36' },
+  { id: 'd-bilan', g: 'Employeur', p: 300, only: 'prive', cat: 'Document', lib: 'Bilan social', ref: 'À confirmer', confirm: true },
+
+  { id: 't-secours', g: 'Lieu de travail (ERT)', p: 0, ert: true, cat: 'Document', lib: 'Organisation des premiers secours et matériel de premiers secours adapté', ref: 'R. 4224-14 à R. 4224-16' },
+  { id: 't-ext', g: 'Lieu de travail (ERT)', p: 0, ert: true, cat: 'Document', lib: 'Extincteurs adaptés : au moins un pour 200 m² et un par niveau', ref: 'R. 4227-29' },
+  { id: 't-inc', g: 'Lieu de travail (ERT)', p: 0, ert: true, cat: 'Affichage', lib: 'Consigne de sécurité incendie et noms des personnes chargées de l’évacuation', ref: 'R. 4227-37 et 38', cond: 'Si au moins 50 personnes ou matières inflammables' },
+  { id: 't-exo', g: 'Lieu de travail (ERT)', p: 0, ert: true, cat: 'Document', lib: 'Exercices et essais périodiques d’évacuation, au moins tous les six mois', ref: 'R. 4227-39', cond: 'Là où la consigne incendie est obligatoire' },
+  { id: 't-alarme', g: 'Lieu de travail (ERT)', p: 0, ert: true, cat: 'Document', lib: 'Alarme sonore', ref: 'R. 4227-34', cond: 'Si au moins 50 personnes ou matières inflammables' },
+  { id: 't-elec', g: 'Lieu de travail (ERT)', p: 0, ert: true, cat: 'Document', lib: 'Vérification périodique des installations électriques et suivi des observations', ref: 'R. 4226-16' },
+  { id: 't-dml', g: 'Lieu de travail (ERT)', p: 0, ert: true, cat: 'Document', lib: 'Dossier de maintenance des lieux de travail', ref: 'R. 4211-3, champ à confirmer', confirm: true, cond: 'Bâtiments conçus ou aménagés pour le travail' },
+
+  { id: 'e-reg', g: 'Établissement recevant du public (ERP)', p: 0, erp: true, cat: 'Document', lib: 'Registre de sécurité : vérifications, travaux, formations, exercices', ref: 'Code de la construction et de l’habitation, article à confirmer', confirm: true },
+  { id: 'e-acc', g: 'Établissement recevant du public (ERP)', p: 0, erp: true, cat: 'Document', lib: 'Registre public d’accessibilité, consultable par le public', ref: 'Arrêté du 19 avril 2017, à confirmer', confirm: true },
+  { id: 'e-cons', g: 'Établissement recevant du public (ERP)', p: 0, erp: true, cat: 'Affichage', lib: 'Consignes de sécurité et plans d’évacuation affichés', ref: 'Règlement de sécurité ERP, articles selon type et catégorie', confirm: true },
+  { id: 'e-plan', g: 'Établissement recevant du public (ERP)', p: 0, erp: true, erpMaxCat: 4, cat: 'Affichage', lib: 'Plan d’intervention affiché à l’entrée pour les secours', ref: 'Règlement de sécurité ERP, à confirmer', confirm: true },
+  { id: 'e-verif', g: 'Établissement recevant du public (ERP)', p: 0, erp: true, cat: 'Document', lib: 'Vérifications techniques périodiques des installations, rapports et levée des observations', ref: 'Règlement de sécurité ERP, dispositions générales et particulières', confirm: true },
+  { id: 'e-form', g: 'Établissement recevant du public (ERP)', p: 0, erp: true, cat: 'Document', lib: 'Formation du personnel à l’alerte et à l’utilisation des moyens de secours', ref: 'Règlement de sécurité ERP, à confirmer', confirm: true },
+  { id: 'e-dae', g: 'Établissement recevant du public (ERP)', p: 0, erp: true, cat: 'Document', lib: 'Défibrillateur automatisé externe, signalé, entretenu et déclaré dans Géo’DAE', ref: 'Décret 2018-1186, à confirmer', confirm: true, cond: 'Catégories 1 à 4 et certains ERP de 5e catégorie' },
+  { id: 'e-com', g: 'Établissement recevant du public (ERP)', p: 0, erp: true, periodique: true, cat: 'Document', lib: 'Procès-verbal de la dernière commission de sécurité et suivi des prescriptions', ref: 'Règlement de sécurité ERP, visites périodiques', confirm: true, cond: 'Catégories 1 à 4, et 5e catégorie avec locaux à sommeil' },
+
+  { id: 'c-ap', g: 'Collectivité employeur', p: 0, only: 'public', cat: 'Document', lib: 'Assistant ou conseiller de prévention désigné, lettre de cadrage', ref: 'Décret 85-603, art. 4' },
+  { id: 'c-acfi', g: 'Collectivité employeur', p: 0, only: 'public', cat: 'Document', lib: 'Agent chargé de la fonction d’inspection (ACFI) désigné', ref: 'Décret 85-603, art. 5' },
+  { id: 'c-rsst', g: 'Collectivité employeur', p: 0, only: 'public', cat: 'Document', lib: 'Registre de santé et de sécurité au travail dans chaque service', ref: 'Décret 85-603, art. 3-1' },
+  { id: 'c-dgi', g: 'Collectivité employeur', p: 0, only: 'public', cat: 'Document', lib: 'Registre spécial des dangers graves et imminents', ref: 'Décret 85-603, à confirmer', confirm: true },
+  { id: 'c-fiche', g: 'Collectivité employeur', p: 0, only: 'public', cat: 'Document', lib: 'Fiche des risques professionnels établie par le médecin du travail', ref: 'Décret 85-603, à confirmer', confirm: true },
+  { id: 'c-prog', g: 'Collectivité employeur', p: 0, only: 'public', cat: 'Document', lib: 'Programme annuel de prévention présenté à l’instance compétente', ref: 'À confirmer', confirm: true },
+  { id: 'c-f3sct', g: 'Collectivité employeur', p: 200, only: 'public', cat: 'Document', lib: 'Formation spécialisée en santé, sécurité et conditions de travail', ref: 'Seuil de 200 agents, à confirmer', confirm: true },
+
+  { id: 's-ppms', g: 'Accueil d’enfants', p: 0, scol: true, cat: 'Document', lib: 'Plan particulier de mise en sûreté (école ou établissement scolaire)', ref: 'Circulaire du 8 juin 2023', cond: 'Établi par le directeur d’école ou le chef d’établissement, pas par la commune' },
+  { id: 's-eaje', g: 'Accueil d’enfants', p: 0, eaje: true, cat: 'Document', lib: 'Protocoles de l’établissement d’accueil du jeune enfant, dont mise en sûreté', ref: 'Code de la santé publique, R. 2324-30' },
+
+  { id: 'm-pcs', g: 'Commune : compétences du maire', p: 0, commune: true, cat: 'Document', lib: 'Plan communal de sauvegarde', ref: 'Code de la sécurité intérieure, L. 731-3', cond: 'Selon les risques couverts (PPR, PPI…), à vérifier' },
+  { id: 'm-dicrim', g: 'Commune : compétences du maire', p: 0, commune: true, cat: 'Document', lib: 'Document d’information communal sur les risques majeurs (DICRIM)', ref: 'Code de l’environnement, à confirmer', confirm: true },
+  { id: 'm-aff', g: 'Commune : compétences du maire', p: 0, commune: true, cat: 'Affichage', lib: 'Affichage des consignes de sécurité face aux risques majeurs', ref: 'Code de l’environnement, à confirmer', confirm: true },
+  { id: 'm-erp', g: 'Commune : compétences du maire', p: 0, commune: true, cat: 'Document', lib: 'Arrêtés d’ouverture et suivi des commissions de sécurité des ERP communaux', ref: 'Code de la construction et de l’habitation, à confirmer', confirm: true },
+];
+
+const REGIMES = ['Privé', 'Fonction publique territoriale', 'Fonction publique hospitalière', 'Fonction publique de l’État', 'Autre régime à qualifier'];
+const ERP_TYPES = ['J', 'L', 'M', 'N', 'O', 'P', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'PA', 'CTS', 'SG', 'PS', 'GA', 'OA', 'EF', 'REF'];
+
+// c : { eff, prive, public, ert, erp, cat, sommeil, commune, scol, eaje, cse }
+function applies(o, c) {
+  if (o.only === 'prive' && !c.prive) return false;
+  if (o.only === 'public' && !c.public) return false;
+  if (o.ert && !c.ert) return false;
+  if (o.erp && !c.erp) return false;
+  if (o.erpMaxCat && !(c.cat && c.cat <= o.erpMaxCat)) return false;
+  if (o.periodique && !(c.cat && (c.cat <= 4 || c.sommeil))) return false;
+  if (o.commune && !c.commune) return false;
+  if (o.scol && !c.scol) return false;
+  if (o.eaje && !c.eaje) return false;
+  if (o.cse && c.cse && c.cse !== 'Oui') return false;
+  if (o.p > 1 && (c.eff === null || c.eff < o.p)) return false;
+  if (o.max && c.eff !== null && c.eff > o.max) return false;
+  return true;
+}
+
+const SOURCES = ['Visite terrain', 'Entretien avec les salariés', 'Fiche d’entreprise du SPST', 'Événement ou accident', 'Rapport de vérification', 'Ancien DUERP', 'Autre document'];
+
+// Numéro de TVA intracommunautaire calculé depuis le SIREN. À vérifier sur VIES : toutes les structures ne sont pas assujetties.
+function tvaFromSiren(siren) {
+  if (!/^\d{9}$/.test(siren || '')) return '';
+  const key = (12 + 3 * (Number(siren) % 97)) % 97;
+  return 'FR' + String(key).padStart(2, '0') + siren;
+}
+
+// Contrôle de Luhn d'un SIRET (exception connue : La Poste, SIREN 356000000).
+function siretValide(s) {
+  if (!/^\d{14}$/.test(s || '')) return false;
+  if (s.startsWith('356000000')) return true;
+  let sum = 0;
+  for (let i = 0; i < 14; i++) {
+    let d = +s[13 - i];
+    if (i % 2) { d *= 2; if (d > 9) d -= 9; }
+    sum += d;
+  }
+  return sum % 10 === 0;
+}
+
+function regime(eff) {
+  if (eff === null || eff === undefined || eff === '' || isNaN(+eff)) return { eff: null, label: 'Effectif applicable non validé', annual: false, papri: false, tranche: null };
+  eff = +eff;
+  if (eff === 0) return { eff, label: 'Aucun salarié déclaré : vérifier le statut et les conditions réelles', annual: false, papri: false, tranche: 0 };
+  if (eff < 11) return { eff, label: '1 à 10 salariés : liste d’actions, révision sur événement, relecture annuelle recommandée', annual: false, papri: false, tranche: 1 };
+  if (eff < 50) return { eff, label: '11 à 49 salariés : liste d’actions, mise à jour au moins annuelle', annual: true, papri: false, tranche: 11 };
+  return { eff, label: '50 salariés et plus : PAPRIPACT, mise à jour au moins annuelle', annual: true, papri: true, tranche: 50 };
+}
+
+// Lecture assistée d'une fiche d'entreprise du SPST (texte collé). Repère les passages qui évoquent
+// une famille de dangers ; chaque proposition doit être relue et validée : rien n'est créé automatiquement.
+const FICHE_MOTS = {
+  'Chutes de plain-pied et circulation': /glissade|tr[ée]buch|chute de plain|plain-pied|sol glissant|circulation (pi[ée]ton|interne)|encombrement/i,
+  'Chutes de hauteur': /chute de hauteur|travail en hauteur|[ée]chelle|escabeau|[ée]chafaudage|nacelle|toiture|quai de chargement/i,
+  'Manutention manuelle et postures': /manutention manuelle|port de charges?|charges? lourdes?|posture|gestes r[ée]p[ée]titifs|\bTMS\b|troubles musculo|lombalgie|piétinement|station debout/i,
+  'Manutention mécanique et engins': /chariot|transpalette|gerbeur|engin|pont roulant|grue|levage|\bCACES\b/i,
+  'Route et déplacements professionnels': /routier|d[ée]placements? professionnels?|conduite de v[ée]hicule|v[ée]hicule l[ée]ger|livraisons? (en|chez)|trajet/i,
+  'Machines et outils': /machine|outils? (coupant|tranchant|portatif|électroportatif)|coupure|cutter|\bscie\b|\bpresses?\b|happement|écrasement/i,
+  'Électricité et autres énergies': /[ée]lectri|habilitation [ée]lectrique|[ée]lectrisation|consignation|air comprim[ée]|gaz sous pression/i,
+  'Incendie et explosion': /incendie|explosion|\bATEX\b|inflammable|extincteur|[ée]vacuation|point chaud|permis de feu/i,
+  'Produits chimiques, poussières, fumées': /chimique|\bCMR\b|solvant|poussi[èe]re|fum[ée]e|amiante|silice|\bFDS\b|fiches? de donn[ée]es de s[ée]curit[ée]|produits? d'entretien|nettoyage|peinture|vapeur|gaz d'[ée]chappement/i,
+  'Agents biologiques': /biologique|infectieu|contamination|piq[ûu]re|\bAES\b|accident d'exposition au sang|l[ée]gionell|d[ée]chets? (de soins|m[ée]dicaux)|animaux/i,
+  'Bruit': /bruit|sonore|d[ée]cibel|\bdB\(?A\b|protections? auditives?|surdit/i,
+  'Vibrations': /vibration/i,
+  'Chaleur, froid, épisodes de chaleur intense': /chaleur|canicule|froid|chambre froide|ambiance thermique|intemp[ée]ries|temp[ée]rature/i,
+  'Rayonnements': /rayonnement|ionisant|radioprotection|radon|laser|\bUV\b|ultraviolet|soudure à l'arc|champs? [ée]lectromagn/i,
+  'Écrans et travail sédentaire': /[ée]cran|bureautique|travail sur poste informatique|s[ée]dentar|travail assis/i,
+  'Charge de travail, organisation, violences (RPS)': /psychosociaux|\bRPS\b|stress|charge (de travail|mentale)|agression|incivilit|violence|harc[èe]lement|horaires? (atypiques?|d[ée]cal[ée]s)|travail de nuit|contact (avec le )?public|client[èe]le/i,
+  'Travail isolé': /travail(leur)? isol[ée]|seul sur (site|poste)|\bPTI\b|\bDATI\b/i,
+  'Entreprises extérieures et coactivité': /entreprises? ext[ée]rieures?|sous-traitan|coactivit[ée]|plan de pr[ée]vention|protocole de s[ée]curit[ée]|intervenants? ext[ée]rieurs?/i,
+};
+
+function analyserFiche(texte) {
+  const morceaux = String(texte || '').replace(/\r/g, '').split(/\n+|(?<=[.;!?])\s+/).map(s => s.replace(/\s+/g, ' ').trim()).filter(s => s.length >= 12);
+  const vus = new Set(), out = [];
+  for (const m of morceaux) for (const [famille, re] of Object.entries(FICHE_MOTS)) {
+    if (!re.test(m)) continue;
+    const cle = famille + '|' + m.toLowerCase();
+    if (vus.has(cle)) continue;
+    vus.add(cle); out.push({ famille, extrait: m.length > 400 ? m.slice(0, 397) + '…' : m });
+  }
+  const eff = String(texte || '').match(/effectifs?(?: total| salari[ée]s?)?\s*[:=]?\s*(\d{1,6})\b/i);
+  return { propositions: out, effectif: eff ? +eff[1] : null, lignes: morceaux.length };
+}
+
+// Ressources officielles affichées dans la fiche d'une situation, par famille de dangers.
+const RESSOURCES = {
+  'Route et déplacements professionnels': [['ONISR : état de l’insécurité routière', 'https://www.onisr.securite-routiere.gouv.fr/etat-de-l-insecurite-routiere', 'bilans annuels officiels, utiles pour étayer la gravité et sensibiliser']],
+};
+const DOC_CATEGORIES = ['Fiche d’entreprise', 'Livret d’accompagnement', 'Annexe de la fiche d’entreprise', 'Rapport de vérification', 'Document administratif', 'Convention collective', 'Facture', 'Autre'];
+
+return { FAMILIES, EXPO, GDESC, PDESC, LEVELS, cotation, MESURE_ETATS, RISQUE_STATUTS, ACTION_ETATS, ACTION_CLOSED, PRINCIPES, TITRES, GROUPES, OBLIGATIONS, REGIMES, ERP_TYPES, applies, SOURCES, tvaFromSiren, siretValide, regime, FICHE_MOTS, analyserFiche, RESSOURCES, DOC_CATEGORIES };
+})();
+const DEMO = (() => {
+// Entreprise fictive de démonstration : commerce, huit salariés, un site. Aucune donnée réelle.
+function demoState(uid, today, addMonths) {
+  const t = today();
+  const U = { rec: uid(), res: uid(), ven: uid() };
+  const P = [uid(), uid()];
+  const r = { chariot: uid(), colis: uid(), sol: uid(), produit: uid(), chaleur: uid() };
+  return {
+    schema: 1, demo: true,
+    structure: {
+      nom: 'Les Comptoirs du Hainaut (fictif)', siren: '', siret: '', tva: '', ape: '47.19B', activite: 'Commerce de détail non alimentaire',
+      adresse: '12 rue de l’Exemple', cp: '59000', commune: 'Ville fictive', insee: '', dep: '59 Nord', region: 'Hauts-de-France',
+      cc: 'À compléter', horaires: 'Du lundi au samedi, 9 h – 12 h 30 et 14 h – 19 h',
+      effectif: { valeur: 8, date: addMonths(t, -1), source: 'Registre unique du personnel', par: 'Gérante' }, cse: 'Non concerné',
+      spst: { nom: 'SPST fictif', adr: '', tel: '', adhesion: addMonths(t, -26), ficheDate: '', ficheCse: '', ficheRef: '' },
+      regimeJ: 'Privé', nature: { ert: 'Oui', erp: 'Oui', erpType: 'M', erpCat: '5', sommeil: 'Non', comDate: '', avis: 'Sans objet', commune: 'Non', scol: 'Non', eaje: 'Non', igh: 'Non', icpe: 'Non' }, inspection: { adr: '', tel: '', agent: '' },
+    },
+    unites: [
+      { id: U.rec, nom: 'Réception et réserve', desc: 'Déchargement des livraisons, réassort, rangement en hauteur, transpalette manuel.' },
+      { id: U.res, nom: 'Entretien', desc: 'Nettoyage des sols et sanitaires, transvasement de produits.' },
+      { id: U.ven, nom: 'Vente', desc: 'Accueil du public, caisse, mise en rayon, ouverture et fermeture.' },
+    ],
+    personnes: [
+      { id: P[0], prenom: 'Camille', nom: 'Exemple', poste: 'Responsable réception', unites: [U.rec], restrictions: '',
+        titres: [{ id: uid(), type: 'SST : maintien et actualisation des compétences', libelle: '', date: addMonths(t, -23), echeance: addMonths(t, 1) }] },
+      { id: P[1], prenom: 'Sacha', nom: 'Fictif', poste: 'Vendeur', unites: [U.ven, U.res], restrictions: '',
+        titres: [{ id: uid(), type: 'Visite d’information et de prévention / suivi médical', libelle: '', date: addMonths(t, -40), echeance: addMonths(t, 20) }] },
+    ],
+    materiels: [
+      { id: uid(), nom: 'Transpalette manuel', type: 'Manutention manuelle', ident: 'TP-01', unite: U.rec, derniere: '', periode: '', source: '' },
+      { id: uid(), nom: 'Extincteurs (6)', type: 'Incendie', ident: 'EXT', unite: '', derniere: addMonths(t, -11), periode: '12', source: 'Contrat de maintenance (exemple)' },
+    ],
+    risques: [
+      { id: r.chariot, unite: U.rec, famille: 'Manutention mécanique et engins', situation: 'Croisement du transpalette et des piétons pendant les livraisons', dommage: 'Écrasement du pied, chute', exposition: 'Un à quatre jours par semaine', statut: 'Présent', G: '3', P: '4', motif: 'Allée unique, livraisons pendant l’ouverture, deux incidents rapportés.', mesures: [{ texte: 'Consigne orale de prudence', etat: 'Partiel' }] },
+      { id: r.colis, unite: U.rec, famille: 'Manutention manuelle et postures', situation: 'Chute de colis lourds rangés au-dessus des épaules lors du réassort', dommage: 'Fracture, traumatisme crânien', exposition: 'Chaque jour travaillé', statut: 'Présent', G: '3', P: '3', motif: 'Prises répétées et un presque-accident récent.', mesures: [{ texte: 'Escabeau disponible', etat: 'Vérifié' }] },
+      { id: r.produit, unite: U.res, famille: 'Produits chimiques, poussières, fumées', situation: 'Projection lors du transvasement du nettoyant concentré', dommage: 'Brûlure oculaire', exposition: 'Un à quatre jours par semaine', statut: 'Présent', G: '2', P: '3', motif: '', mesures: [{ texte: 'Lunettes de protection', etat: 'Inconnu' }] },
+      { id: r.sol, unite: U.ven, famille: 'Chutes de plain-pied et circulation', situation: 'Sol humide à l’ouverture après le lavage', dommage: 'Entorse, contusion', exposition: 'Chaque jour travaillé', statut: 'Présent', G: '2', P: '2', motif: 'Panneau en place, lavage terminé 30 min avant ouverture.', mesures: [{ texte: 'Panneau sol glissant', etat: 'Vérifié' }] },
+      { id: r.chaleur, unite: U.rec, famille: 'Chaleur, froid, épisodes de chaleur intense', situation: 'Chaleur intense en réserve sous toiture l’été', dommage: '', exposition: '', statut: 'À vérifier', mesures: [] },
+    ],
+    actions: [
+      { id: uid(), titre: 'Séparer les flux piétons et transpalette, livraisons avant l’ouverture', principe: 'Combattre les risques à la source', etat: 'Décidée', pilote: 'Responsable magasin', echeance: addMonths(t, 1), cout: '450', indicateur: 'Aucun croisement observé sur 4 livraisons', ressources: 'Marquage au sol', conditions: '', preuve: '', risques: [r.chariot], controle: {} },
+      { id: uid(), titre: 'Réimplanter les produits lourds entre la hanche et l’épaule', principe: 'Adapter le travail à l’homme', etat: 'Réalisée à contrôler', pilote: 'Camille Exemple', echeance: addMonths(t, -1), cout: '0', indicateur: 'Plus de prise lourde au-dessus des épaules', ressources: '', conditions: '', preuve: 'Photo du plan d’implantation', risques: [r.colis], controle: {} },
+      { id: uid(), titre: 'Remplacer le concentré par un produit prêt à l’emploi', principe: 'Remplacer ce qui est dangereux', etat: 'À arbitrer', pilote: '', echeance: '', cout: '120', indicateur: '', ressources: '', conditions: '', preuve: '', risques: [r.produit], controle: {} },
+    ],
+    versions: [],
+    obligations: {},
+    depistage: {},
+  };
+}
+
+return { demoState };
+})();
+const HELP = (() => {
+// Aide à l'utilisation du pilote GUARDIAN. Chaque rubrique : id (route #aide-id), titre, écran lié, contenu HTML.
+// {{MATRICE}} est remplacé à l'affichage par la grille de cotation calculée.
+const AIDE = [
+  { id: 'demarrer', t: 'Démarrer en 6 étapes', ecran: 'accueil', h: `
+    <p>Comptez une heure pour une petite structure si les informations sont sous la main, plus une visite terrain. GUARDIAN ne remplace pas la visite : il structure ce que vous y constatez.</p>
+    <ol class="steps">
+      <li><b>Fiche structure.</b> Recherchez le SIRET dans l’annuaire, vérifiez ce qui est proposé, puis <b>validez l’effectif</b> avec sa date, sa source et le nom de la personne qui valide. Sans effectif validé, le régime du DUERP et les obligations ne peuvent pas être calculés.</li>
+      <li><b>Nature de la structure.</b> Indiquez le régime (privé ou fonction publique) et les qualités des locaux : lieu de travail, ERP avec type et catégorie, commune, école, crèche. Ces choix filtrent les obligations.</li>
+      <li><b>Unités de travail.</b> Créez-les en bas de la fiche structure : un groupe de personnes exposées de façon comparable (« Vente en magasin », « Réserve et livraisons », « Services techniques »). Pas une par personne, pas une seule pour tout le monde.</li>
+      <li><b>Dépistage puis évaluation.</b> Dans <a href="#duerp">DUERP</a>, lancez le dépistage de chaque unité, décrivez chaque situation dangereuse retenue, notez les mesures en place et cotez.</li>
+      <li><b>Actions.</b> Pour chaque risque élevé ou critique, créez au moins une action avec un pilote, une échéance et un moyen de contrôle.</li>
+      <li><b>Publication.</b> Dans <a href="#versions">Versions</a>, publiez la V1, imprimez-la en PDF, transmettez-la au SPST et enregistrez la preuve. Puis passez sur <a href="#obligations">Obligations</a> et générez le kit d’affichage.</li>
+    </ol>
+    <p class="note">Pour voir le résultat sans rien saisir : <a href="#donnees">Données</a> › « Charger la démonstration ». Les données actuelles sont remplacées après confirmation.</p>` },
+
+  { id: 'principes', t: 'Ce que fait GUARDIAN, et ce qu’il ne fait pas', ecran: '', h: `
+    <ul>
+      <li><b>L’employeur reste responsable</b> de l’évaluation, des décisions et de la diffusion (L. 4121-1 et L. 4121-3 du Code du travail). GUARDIAN organise, calcule, rappelle. Il ne valide rien à votre place.</li>
+      <li><b>Une information inconnue n’est jamais un risque nul.</b> Tout ce qui n’est pas renseigné apparaît comme « à instruire » ou « justificatif manquant », jamais comme conforme.</li>
+      <li><b>Une mesure n’est créditée que si elle est vérifiée</b> : présente, utilisée, efficace. Une affiche ou une note de service ne suffit pas.</li>
+      <li><b>Les listes d’obligations sont des listes de travail.</b> Les références marquées <span class="tag orange">à confirmer</span> n’ont pas été vérifiées article par article. Contrôlez-les sur Légifrance avant de vous y fier.</li>
+      <li><b>Données dans ce navigateur uniquement.</b> Rien n’est envoyé à un serveur, sauf le SIRET ou le nom de commune saisis dans les recherches d’annuaire. Changer de poste ou vider le navigateur fait perdre les données sans sauvegarde.</li>
+      <li><b>Pilote :</b> utilisez des données fictives ou anonymisées tant que la revue sécurité et RGPD n’est pas faite.</li>
+    </ul>` },
+
+  { id: 'structure', t: 'Fiche structure', ecran: 'structure', h: `
+    <h3>Recherche dans les annuaires</h3>
+    <p>« Annuaire des entreprises » interroge recherche-entreprises.api.gouv.fr avec le SIRET (14 chiffres). « Annuaire des communes » interroge geo.api.gouv.fr avec le nom de la commune. Les données proposées s’affichent : <b>vérifiez-les avant d’accepter</b>. Le numéro de TVA est calculé depuis le SIREN : vérifiez-le sur VIES, toutes les structures ne sont pas assujetties.</p>
+    <h3>Effectif applicable</h3>
+    <p>L’annuaire ne donne qu’une tranche, et le nombre de fiches dans « Personnel » n’est pas un effectif légal. Saisissez l’effectif retenu par l’employeur, la date de référence, la source (registre unique du personnel, DSN…) et le nom du valideur.</p>
+    <table class="mini"><tr><th>Effectif</th><th>Conséquence pour le DUERP</th></tr>
+      <tr><td>1 à 10</td><td>Liste d’actions de prévention ; révision sur événement ; relecture annuelle recommandée, pas imposée</td></tr>
+      <tr><td>11 à 49</td><td>Mise à jour au moins annuelle (R. 4121-2) ; liste d’actions</td></tr>
+      <tr><td>50 et plus</td><td>Mise à jour annuelle ; programme annuel de prévention (PAPRIPACT)</td></tr></table>
+    <h3>Nature de la structure</h3>
+    <p>Les qualités se cumulent. Une mairie est employeur public, lieu de travail, souvent ERP, et le maire a ses propres obligations (plan communal de sauvegarde, DICRIM). Un commerce est employeur privé, lieu de travail et ERP.</p>
+    <ul>
+      <li><b>Régime</b> : « Privé » affiche registre unique du personnel, CSE, règlement intérieur, PAPRIPACT. « Fonction publique » les remplace par les obligations du décret 85-603 (assistant de prévention, ACFI, registre santé-sécurité).</li>
+      <li><b>ERP</b> : renseignez le type (lettre) et la catégorie (1 à 5), sinon les obligations ERP ne peuvent pas être filtrées. La catégorie figure sur l’arrêté d’ouverture ou le dernier procès-verbal de la commission de sécurité.</li>
+      <li><b>IGH et ICPE</b> sont repérés mais leurs obligations ne sont pas générées : sujet de spécialiste.</li>
+    </ul>
+    <h3>Service de prévention et de santé au travail</h3>
+    <p>La <b>fiche d’entreprise</b> est établie par le SPST dans l’année qui suit l’adhésion, puis mise à jour (R. 4624-46 et suivants). Saisissez la date d’adhésion et la date de réception : GUARDIAN vous alerte si la fiche manque après un an, ou si elle arrive après la dernière version du DUERP (elle peut alors révéler des risques à intégrer). Dans une collectivité, l’équivalent est la fiche des risques professionnels du médecin du travail.</p>
+    <h3>Importer la fiche d’entreprise</h3>
+    <p><b>Avec le fichier Word (.docx)</b>, celui que fournit par exemple un espace adhérent Padoa (rubrique Échange › documents « Prévention », souvent dans un .zip « Dossier Création FE ») : bouton « Importer la fiche d’entreprise » › « Choisir le fichier .docx ». GUARDIAN lit :</p>
+    <ul><li>l’en-tête : SPST, date, matricule adhérent, dernière action en milieu de travail ;</li>
+      <li>les données administratives, comparées à votre fiche structure : SIRET, APE, effectif, CSE, convention collective. Les écarts sont signalés, rien n’est écrasé, l’effectif n’est jamais recopié ;</li>
+      <li>chaque risque repéré : famille proposée, unité, observation, <b>mesures déclarées</b> (reprises en état « inconnu » jusqu’à vérification) et <b>actions recommandées</b> (créées « à arbitrer ») ;</li>
+      <li>les préconisations de la conclusion, la liste des risques non observés (pour information) et les annexes (ajoutées au registre des documents).</li></ul>
+    <p>La rubrique « Situations particulières » (handicap, invalidité, mineurs) n’est jamais reprise : elle relève du médecin du travail et, dans une petite structure, elle désigne une personne.</p>
+    <p><b>Avec un PDF</b> : ouvrez-le, copiez tout le texte, collez-le dans « Ou coller le texte de la fiche », puis « Analyser ». L’analyse repose alors sur des mots-clés et peut rater un risque formulé autrement.</p>
+    <p class="note">Une fiche d’entreprise n’est pas exhaustive : le SPST le précise lui-même. Après l’import, faites le dépistage de chaque unité, vérifiez les mesures sur le terrain, puis cotez.</p>
+    <h3>Convention collective</h3>
+    <p>Renseignez son nom, son <b>IDCC</b> (4 chiffres) et le lien de sa fiche sur le Code du travail numérique (code.travail.gouv.fr), qui donne les règles propres à la branche. La convention applicable dépend de l’activité principale réellement exercée ; le code APE n’est qu’un indice. En cas de doute entre deux conventions, faites trancher par un juriste ou l’organisation professionnelle.</p>
+    <h3>Unités de travail</h3>
+    <p>Regroupez les personnes qui partagent des expositions comparables : mêmes lieux, mêmes tâches, mêmes horaires. Décrivez aussi les situations dégradées : livraisons, entretien, pics d’activité, sous-effectif. Une personne peut relever de plusieurs unités.</p>` },
+
+  { id: 'personnel', t: 'Personnel', ecran: 'personnel', h: `
+    <p>Chaque personne porte ses <b>titres</b> : formations (SST, habilitation électrique, CACES…), autorisations de conduite, visites médicales, permis. Saisissez la date d’échéance réelle figurant sur le justificatif.</p>
+    <p>Les alertes tombent à J-90, J-30, J-7 puis en retard. Seul le recyclage SST a une périodicité proposée (24 mois, référentiel INRS). Pour les autres titres, saisissez la date du document plutôt qu’une règle générale.</p>
+    <p class="note"><b>Données de santé :</b> ne saisissez que les dates et l’avis tel que formulé par le médecin du travail (apte, aménagement de poste…). Jamais de diagnostic, de traitement ou de pathologie. Le champ « restrictions » sert à adapter le poste, pas à décrire l’état de santé.</p>` },
+
+  { id: 'materiel', t: 'Matériel et vérifications', ecran: 'materiel', h: `
+    <p>Pour chaque équipement soumis à vérification (extincteurs, installation électrique, chariots, appareils de levage, portes automatiques…), saisissez :</p>
+    <ul><li>la <b>date réelle du dernier contrôle</b>, lue sur le rapport ;</li><li>la <b>périodicité en mois</b> et sa <b>source</b> (texte, notice du fabricant, rapport du vérificateur).</li></ul>
+    <p>Sans date de dernier contrôle, GUARDIAN affiche « justificatif manquant » : il ne calcule jamais une échéance à partir de la date de saisie. Sans source, la périodicité est refusée : aucune durée n’est déduite du seul nom de l’équipement.</p>` },
+
+  { id: 'duerp', t: 'Évaluation des risques (DUERP)', ecran: 'duerp', h: `
+    <h3>1. Le dépistage</h3>
+    <p>Pour chaque unité, le bouton « Dépistage » passe en revue les familles de dangers. Pour chacune, une exposition est-elle possible, y compris pendant l’entretien, les livraisons, les remplacements ?</p>
+    <ul><li><b>Oui</b> : une situation « à décrire » est créée.</li><li><b>Inconnu</b> : un point à instruire est créé. Allez voir ou demandez.</li><li><b>Non</b> : la réponse doit être motivée (« pas de travail au-dessus de 1 m, pas d’escabeau dans l’unité »). Un « Non » sans motif est refusé.</li></ul>
+    <h3>2. Décrire une situation dangereuse</h3>
+    <p>Une bonne description dit <b>qui, quelle tâche, quelles circonstances</b>. « Risque de chute » ne suffit pas. « Le vendeur monte sur un escabeau de 3 marches pour réassortir le haut des rayonnages, plusieurs fois par jour, souvent seul » suffit. Ajoutez le dommage raisonnablement envisageable et la source de l’identification (visite, entretien, fiche d’entreprise du SPST, accident…).</p>
+    <h3>3. Les mesures existantes</h3>
+    <table class="mini"><tr><th>État</th><th>Signification</th><th>Effet sur la cotation</th></tr>
+      <tr><td>Inconnu</td><td>Pas vérifié</td><td>Ne compte pas</td></tr>
+      <tr><td>Absent</td><td>Constaté absent</td><td>Ne compte pas</td></tr>
+      <tr><td>Partiel</td><td>Existe mais pas toujours, pas partout</td><td>Coter le scénario défavorable crédible</td></tr>
+      <tr><td>Vérifié</td><td>Présence, usage et efficacité constatés</td><td>Peut réduire la cotation</td></tr></table>
+    <h3>4. La cotation</h3>
+    <p>Gravité (G) × probabilité (P), de 1 à 4 chacune, sur la situation <b>actuelle</b>, avec les seules mesures réellement efficaces. Laissez vide si l’information manque : la situation reste à instruire.</p>
+    {{MATRICE}}
+    <p><b>Gravité 4</b> (atteinte irréversible ou mortelle) : une revue motivée est obligatoire, quelle que soit la probabilité. Cochez « revue effectuée » et justifiez. Un risque rare mais mortel ne se noie pas dans une moyenne.</p>
+    <h3>5. Les ressources officielles</h3>
+    <p>Pour certaines familles, la fiche de la situation affiche une ressource officielle. Pour la route : les bilans de l’ONISR (Observatoire national interministériel de la sécurité routière), utiles pour étayer la gravité retenue et pour sensibiliser. Le risque routier est souvent sous-coté dans les métiers où l’on se déplace « simplement » chez les clients.</p>
+    <h3>6. Les statuts</h3>
+    <ul><li><b>Présent</b> : évalué.</li><li><b>À vérifier</b> : identifié mais pas encore décrit ou coté.</li><li><b>Hors périmètre motivé</b> : écarté avec une justification écrite.</li></ul>` },
+
+  { id: 'actions', t: 'Actions de prévention', ecran: 'actions', h: `
+    <p>Chaque action est rattachée à un ou plusieurs risques et à l’un des <b>neuf principes généraux de prévention</b> (L. 4121-2). Privilégiez les premiers : supprimer, remplacer, protéger collectivement, avant les consignes et les EPI.</p>
+    <table class="mini"><tr><th>État</th><th>Ce qui est exigé</th></tr>
+      <tr><td>À arbitrer</td><td>Rien : idée à soumettre à la direction</td></tr>
+      <tr><td>Décidée, En cours</td><td>Un pilote et une échéance</td></tr>
+      <tr><td>Réalisée à contrôler</td><td>Le contrôle d’efficacité reste à faire</td></tr>
+      <tr><td>Efficace, À reprendre</td><td>Une date de contrôle et le résultat observé</td></tr>
+      <tr><td>Refus motivé</td><td>Le motif écrit</td></tr></table>
+    <p>« Réalisée » ne veut pas dire « efficace ». Une rampe posée mais jamais utilisée n’a rien changé : le contrôle d’efficacité se fait sur le terrain, quelques semaines après.</p>
+    <p>À partir de 50 salariés, la liste devient le <b>PAPRIPACT</b> : indicateur de résultat, ressources et conditions d’exécution sont alors demandés.</p>` },
+
+  { id: 'versions', t: 'Versions, édition et transmission', ecran: 'versions', h: `
+    <ol class="steps">
+      <li><b>Publier</b> fige l’état du DUERP : auteur, motif (élaboration, mise à jour annuelle, accident, aménagement, nouvelle information…), consultation des représentants le cas échéant. Une version publiée ne se modifie plus.</li>
+      <li><b>Comparer</b> : la page montre ce qui a changé depuis la dernière version (situations ajoutées, retirées, cotations modifiées).</li>
+      <li><b>Édition</b> : ouvre le document imprimable. « Imprimer ou enregistrer en PDF » produit le DUERP, la liste d’actions ou le PAPRIPACT, et l’avis d’accès à afficher.</li>
+      <li><b>Transmission</b> : le DUERP est transmis au SPST à chaque mise à jour. Enregistrez la date, le destinataire et le justificatif (accusé, courriel). Un téléchargement ne vaut pas transmission.</li>
+    </ol>
+    <p class="note">Les versions successives sont conservées au moins 40 ans (L. 4121-3-1). Le pilote les garde dans le navigateur : exportez et archivez chaque PDF ailleurs.</p>` },
+
+  { id: 'obligations', t: 'Obligations et kit d’affichage', ecran: 'obligations', h: `
+    <p>La liste dépend de l’effectif validé <b>et</b> du profil (régime, ERT, ERP avec catégorie, commune, école, crèche). Modifiez le profil dans la fiche structure : la liste se met à jour.</p>
+    <p>Pour chaque ligne, choisissez un état :</p>
+    <ul><li><b>À vérifier</b> : pas encore regardé.</li><li><b>En place</b> : notez la preuve (« photo du panneau du 12/01/2027 », « registre classé au bureau »).</li><li><b>À faire</b> : manquant.</li><li><b>Non applicable motivé</b> : notez pourquoi.</li></ul>
+    <p>« Générer le kit d’affichage » produit une page imprimable : numéros d’urgence, inspection du travail, SPST, horaires, convention collective. Complétez d’abord les contacts dans la fiche structure.</p>
+    <p>Le bloc « Commune : compétences du maire » liste des obligations du maire en tant qu’autorité de police et de sauvegarde, pas de l’employeur.</p>` },
+
+  { id: 'documents', t: 'Registre des documents', ecran: 'documents', h: `
+    <p>L’écran Documents garde la trace de ce que vous recevez et produisez : fiche d’entreprise et livret d’accompagnement du SPST, annexes, rapports de vérification, statuts, règlement intérieur du SPST, factures si utile.</p>
+    <p>Pour chaque document : titre, catégorie, émetteur, date du document, date de réception, <b>lieu de classement</b> (dossier, lien Google Drive) et note. Le pilote ne stocke pas les fichiers eux-mêmes : la place dans le navigateur est limitée, et le classement reste votre référence.</p>
+    <p>L’import d’une fiche d’entreprise ajoute automatiquement la fiche et ses annexes au registre.</p>` },
+
+  { id: 'alertes', t: 'Lire les alertes', ecran: 'accueil', h: `
+    <table class="mini"><tr><th>Couleur</th><th>Signification</th><th>Exemples</th></tr>
+      <tr><td><span class="tag red">rouge</span></td><td>Bloquant ou en retard</td><td>Effectif non validé, risque critique sans action efficace, gravité 4 sans revue, action en retard, titre expiré</td></tr>
+      <tr><td><span class="tag orange">orange</span></td><td>À traiter rapidement</td><td>Transmission au SPST non prouvée, points à instruire, fiche d’entreprise manquante, échéance à moins de 30 jours</td></tr>
+      <tr><td><span class="tag gold">jaune</span></td><td>À surveiller</td><td>Relecture annuelle recommandée, échéance à moins de 90 jours</td></tr></table>
+    <p>Cliquez sur une alerte pour ouvrir l’écran concerné. « Aucune alerte » ne veut pas dire « conforme » : cela veut dire que les données saisies ne signalent rien.</p>` },
+
+  { id: 'donnees', t: 'Sauvegarder et transférer', ecran: 'donnees', h: `
+    <ul>
+      <li><b>Exporter la sauvegarde JSON</b> après chaque séance de travail. Nommez le fichier avec la date et rangez-le sur un espace sauvegardé.</li>
+      <li><b>Importer</b> remplace toutes les données du navigateur par celles du fichier, après confirmation.</li>
+      <li><b>Changer de poste</b> : exportez sur le premier, importez sur le second. Les deux ne se synchronisent pas.</li>
+      <li><b>Navigation privée</b> : les données disparaissent à la fermeture. Ne l’utilisez pas.</li>
+      <li><b>Tout effacer</b> : irréversible sans sauvegarde.</li>
+    </ul>` },
+
+  { id: 'installer', t: 'Installer GUARDIAN sur un ordinateur ou un téléphone', ecran: '', h: `
+    <p>Depuis l’adresse en ligne de GUARDIAN, l’application s’installe comme une application classique : icône sur le bureau ou l’écran d’accueil, fenêtre à elle, ouverture même sans connexion.</p>
+    <ul>
+      <li><b>Ordinateur (Chrome ou Edge)</b> : bouton orange « Installer l’application » en haut à droite, ou icône d’installation dans la barre d’adresse.</li>
+      <li><b>Android (Chrome)</b> : menu ⋮ › « Installer l’application » ou « Ajouter à l’écran d’accueil ».</li>
+      <li><b>iPhone, iPad (Safari)</b> : bouton Partager › « Sur l’écran d’accueil ».</li>
+    </ul>
+    <p class="note"><b>Les données restent sur l’appareil</b>, dans l’application installée. Elles ne sont pas synchronisées entre l’ordinateur et le téléphone. Sur iPhone, l’application installée a son propre stockage, séparé de Safari. Pour passer d’un appareil à l’autre : Données › Exporter, puis Importer sur l’autre appareil.</p>
+    <p>Les mises à jour arrivent toutes seules à l’ouverture suivante, quand l’appareil est connecté. Vos données ne sont pas touchées.</p>` },
+
+  { id: 'faq', t: 'Questions fréquentes', ecran: '', h: `
+    <dl class="faq">
+      <dt>J’ai moins de 11 salariés : dois-je mettre à jour le DUERP chaque année ?</dt><dd>Non, ce n’est pas imposé par le texte. Il faut le mettre à jour lors de tout aménagement important ou quand une information nouvelle est connue. GUARDIAN recommande une relecture annuelle : c’est une bonne pratique, pas une obligation.</dd>
+      <dt>Puis-je recopier le DUERP d’une autre entreprise du même secteur ?</dt><dd>Comme base de dépistage oui, comme DUERP non. L’évaluation porte sur vos situations réelles : vos locaux, vos horaires, vos équipements, vos remplaçants.</dd>
+      <dt>Le SPST m’a envoyé sa fiche d’entreprise. Qu’en faire ?</dt><dd>Enregistrez la date de réception dans la fiche structure, comparez ses risques à votre DUERP et créez ce qui manque avec la source « Fiche d’entreprise du SPST ». Présentez-la au CSE s’il existe.</dd>
+      <dt>Mon ERP n’a pas de catégorie connue.</dt><dd>Demandez l’arrêté d’ouverture ou le dernier procès-verbal de commission à la mairie. En attendant, une alerte reste ouverte.</dd>
+      <dt>Une obligation affichée ne me concerne pas.</dt><dd>Choisissez « Non applicable motivé » et notez pourquoi. Si l’erreur vient du profil (régime, ERP, effectif), corrigez la fiche structure.</dd>
+      <dt>Pourquoi l’application refuse-t-elle certaines saisies ?</dt><dd>Parce qu’elles laisseraient croire à une conformité non prouvée : « Non » sans motif au dépistage, action « efficace » sans contrôle, périodicité sans source, publication sans effectif validé.</dd>
+      <dt>Où sont mes données ?</dt><dd>Dans le stockage local de ce navigateur, sur ce poste. Voir « Sauvegarder et transférer ».</dd>
+    </dl>` },
+
+  { id: 'glossaire', t: 'Glossaire', ecran: '', h: `
+    <dl class="faq">
+      <dt>ACFI</dt><dd>Agent chargé de la fonction d’inspection, dans la fonction publique territoriale.</dd>
+      <dt>DUERP</dt><dd>Document unique d’évaluation des risques professionnels.</dd>
+      <dt>ERP</dt><dd>Établissement recevant du public, classé par type (activité) et catégorie (effectif reçu, de 1 à 5).</dd>
+      <dt>ERT</dt><dd>Établissement recevant des travailleurs : les règles des lieux de travail du Code du travail.</dd>
+      <dt>Fiche d’entreprise</dt><dd>Document du SPST qui recense les risques et les effectifs exposés. Source d’entrée du DUERP.</dd>
+      <dt>PAPRIPACT</dt><dd>Programme annuel de prévention des risques professionnels et d’amélioration des conditions de travail, à partir de 50 salariés.</dd>
+      <dt>PCS, DICRIM</dt><dd>Plan communal de sauvegarde et document d’information communal sur les risques majeurs, de la compétence du maire.</dd>
+      <dt>PPMS</dt><dd>Plan particulier de mise en sûreté des écoles et établissements scolaires.</dd>
+      <dt>SPST</dt><dd>Service de prévention et de santé au travail (ex-médecine du travail).</dd>
+      <dt>Unité de travail</dt><dd>Groupe de personnes exposées de façon comparable, unité de base de l’évaluation.</dd>
+    </dl>` },
+];
+
+return { AIDE };
+})();
+const { AIDE } = HELP;
+const P = (() => {
+// Lecture d'une fiche d'entreprise exportée par un SPST équipé de Padoa (fichier .docx).
+// Format observé sur une fiche réelle de juillet 2026 : à revalider si le SPST change de modèle.
+// Fonctions pures, testables hors navigateur : l'ouverture du .docx (zip) se fait dans app.js.
+
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+const decode = s => s.replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => e[0] === '#' ? String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : +e.slice(1)) : (ENT[e] ?? m));
+
+// document.xml (WordprocessingML) -> blocs [{ p: 'texte' } | { table: [[cellule, …], …] }]
+function docxBlocks(xml) {
+  const blocks = [], stack = [];
+  let para = null, inT = false, last = 0;
+  const cell = () => { for (let i = stack.length - 1; i >= 0; i--) if (stack[i].cell) return stack[i]; return null; };
+  const re = /<(\/?)w:(tbl|tr|tc|p|t|tab|br)(?=[\s>/])[^>]*?(\/?)>|<[^>]+>/g;
+  let m;
+  while ((m = re.exec(xml))) {
+    if (inT && para !== null) para += decode(xml.slice(last, m.index));
+    last = re.lastIndex;
+    const [, close, tag, self] = m;
+    if (!tag) continue;
+    if (tag === 't') { inT = !close && !self; continue; }
+    if (tag === 'tab' && para !== null) { para += '\t'; continue; }
+    if (tag === 'br' && para !== null) { para += '\n'; continue; }
+    if (tag === 'p') {
+      if (!close && !self) para = '';
+      else if (close && para !== null) {
+        const c = cell();
+        if (c) c.lines.push(para); else blocks.push({ p: para.trim() });
+        para = null;
+      } else if (self) { const c = cell(); if (c) c.lines.push(''); else blocks.push({ p: '' }); }
+      continue;
+    }
+    if (tag === 'tbl') {
+      if (!close) stack.push({ table: [] });
+      else {
+        const t = stack.pop(), c = cell();
+        if (c) c.lines.push(...t.table.map(r => r.join(' | ')));
+        else blocks.push({ table: t.table });
+      }
+    } else if (tag === 'tr') {
+      if (!close) stack.push({ row: [] });
+      else { const r = stack.pop(); stack[stack.length - 1]?.table?.push(r.row); }
+    } else if (tag === 'tc') {
+      if (!close) stack.push({ cell: true, lines: [] });
+      else { const c = stack.pop(); stack[stack.length - 1]?.row?.push(c.lines.join('\n').replace(/\n{3,}/g, '\n\n').trim()); }
+    }
+  }
+  return blocks;
+}
+
+const PADOA_FAMILLES = [
+  [/manutention de charges|port de charges/i, 'Manutention manuelle et postures'],
+  [/positions? contraignantes?|postures?|gestes r[ée]p[ée]t/i, 'Manutention manuelle et postures'],
+  [/[ée]cran|bureau/i, 'Écrans et travail sédentaire'],
+  [/psychosociaux|\bRPS\b/i, 'Charge de travail, organisation, violences (RPS)'],
+  [/lumineuse|[ée]clairage/i, 'Écrans et travail sédentaire'],
+  [/[ée]lectrique/i, 'Électricité et autres énergies'],
+  [/chimique/i, 'Produits chimiques, poussières, fumées'],
+  [/biologique|[ée]pid[ée]m/i, 'Agents biologiques'],
+  [/d[ée]placement en v[ée]hicule|routier|conduite/i, 'Route et déplacements professionnels'],
+  [/plain[- ]pied|heurts/i, 'Chutes de plain-pied et circulation'],
+  [/hauteur/i, 'Chutes de hauteur'],
+  [/incendie|explosion/i, 'Incendie et explosion'],
+  [/bruit/i, 'Bruit'], [/vibration/i, 'Vibrations'],
+  [/chaleur|froid|temp[ée]rature|intemp[ée]ries/i, 'Chaleur, froid, épisodes de chaleur intense'],
+  [/rayonnement/i, 'Rayonnements'], [/isol[ée]/i, 'Travail isolé'], [/coactivit/i, 'Entreprises extérieures et coactivité'],
+  [/engins?|chariot/i, 'Manutention mécanique et engins'], [/machine|coupure/i, 'Machines et outils'],
+];
+const famillePadoa = titre => (PADOA_FAMILLES.find(([re]) => re.test(titre)) || [, 'Autre'])[1];
+
+const lignes = blocks => blocks.flatMap(b => b.table ? b.table.flatMap(r => r.join('\n').split('\n')) : (b.p || '').split('\n')).map(s => s.trim()).filter(Boolean);
+const apres = (ls, re) => { for (const l of ls) { const m = l.match(re); if (m) return m; } return null; };
+const frDate = s => { const m = String(s || '').match(/(\d{2})\/(\d{2})\/(\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : (String(s || '').match(/\d{4}-\d{2}-\d{2}/) || [''])[0]; };
+const puces = s => s.split('\n').map(x => x.replace(/^[\s\-•·]+/, '').replace(/^📌\s*/u, '').trim()).filter(x => x && x !== '—');
+
+function lireFichePadoa(blocks) {
+  const ls = lignes(blocks);
+  if (!ls.some(l => /FICHE D.ENTREPRISE/i.test(l))) return { ok: false, erreur: 'Ce document ne ressemble pas à une fiche d’entreprise.' };
+  const r = { ok: true, entete: {}, admin: {}, risques: [], nonObserves: [], preconisations: [], annexes: [], ignores: [] };
+  r.entete.date = frDate(apres(ls, /Date effective\s*:\s*(.+)/i)?.[1]);
+  r.entete.creation = ls.some(l => /cr[ée]ation de Fiche d.Entreprise/i.test(l));
+  r.entete.matricule = apres(ls, /Matricule adh[ée]rent\s*:\s*(\S+)/i)?.[1] || '';
+  r.entete.derniereAMT = frDate(apres(ls, /Date de derni[èe]re intervention\s*:\s*(.+)/i)?.[1]);
+  const iTel = ls.findIndex(l => /^0\d{9}$/.test(l.replace(/\s/g, '')));
+  if (iTel >= 2) Object.assign(r.entete, { spst: ls[iTel - 2], spstAdr: ls[iTel - 1], spstTel: ls[iTel] });
+  const naf = apres(ls, /code NAF\)\s*:\s*(.*?)\s*\((\d{2}\.\d{2}[A-Z])\)/i);
+  if (naf) Object.assign(r.admin, { activite: naf[1], ape: naf[2] });
+  r.admin.siret = apres(ls, /SIRET\s*:\s*(\d{14})/i)?.[1] || '';
+  r.admin.cc = apres(ls, /Convention collective\s*:\s*(.+)/i)?.[1] || '';
+  r.admin.cse = apres(ls, /Pr[ée]sence d.un CSE\s*:\s*(Oui|Non)/i)?.[1] || '';
+  const eff = apres(ls, /Effectif\s*:\s*(\d+)\s*salari/i); r.admin.effectif = eff ? +eff[1] : null;
+  r.admin.duerp = apres(ls, /document unique d.[ée]valuation des risques professionnels \(DUERP\)\s*\?\s*(OUI|NON)/i)?.[1] || '';
+
+  // Préconisations de la conclusion
+  const ip = ls.findIndex(l => /pr[ée]conisations? [àa] mettre en place/i.test(l));
+  if (ip >= 0) for (let i = ip + 1; i < ls.length && !/^Le m[ée]decin du travail peut confier/i.test(ls[i]) && !/^INFORMATIONS G[ÉE]N[ÉE]RALES/i.test(ls[i]); i++) r.preconisations.push(ls[i]);
+
+  // Sections volontairement non reprises : données sur des situations individuelles
+  if (ls.some(l => /^Situations particuli[èe]res/i.test(l))) r.ignores.push('Situations particulières (handicap, invalidité, mineurs) : non reprises, elles relèvent du médecin du travail et peuvent identifier une personne.');
+
+  // Repérage des risques
+  const start = blocks.findIndex(b => /^REP[ÉE]RAGE DES RISQUES/i.test(b.p || ''));
+  const stop = blocks.findIndex((b, i) => i > start && /^Risques non observ[ée]s/i.test(b.p || ''));
+  if (start >= 0) {
+    let titre = '', desc = [], attente = true, enDesc = false;
+    for (let i = start + 1; i < (stop > 0 ? stop : blocks.length); i++) {
+      const b = blocks[i];
+      if (b.table) {
+        const t = b.table, h = (t[0] || []).join(' ');
+        if (!/Unit[ée] de travail/i.test(h) || !/Observation/i.test(h)) continue;
+        for (const row of t.slice(1)) {
+          if (!row.some(c => c && c.trim())) continue;
+          const [u = '', obs = '', reco = ''] = row;
+          const [constat, faites = ''] = obs.split(/Actions? r[ée]alis[ée]es?\s*:/i);
+          const ul = u.split('\n').map(s => s.trim()).filter(Boolean);
+          r.risques.push({
+            titre, famille: famillePadoa(titre), description: desc.join(' '),
+            unite: ul[0] || '', exposes: +(u.match(/(\d+)\s*salari/i)?.[1] || 0) || null,
+            observation: constat.trim().replace(/\n+/g, ' · '), realisees: puces(faites), recommandees: puces(reco),
+          });
+        }
+        attente = true; enDesc = false; desc = [];
+        continue;
+      }
+      const p = (b.p || '').trim();
+      if (!p) continue;
+      if (attente) { titre = p; attente = false; continue; }
+      if (/^Description du risque/i.test(p)) { enDesc = true; continue; }
+      const ann = p.match(/^(.+\.pdf)\s*\(retrouvez/i);
+      if (ann) { r.annexes.push({ nom: ann[1].trim(), risque: titre }); continue; }
+      if (enDesc) desc.push(p);
+    }
+  }
+  if (stop > 0) {
+    const nxt = blocks.slice(stop + 1).find(b => (b.p || '').trim());
+    if (nxt) r.nonObserves = nxt.p.split(/\s+\/\s+/).map(s => s.trim()).filter(Boolean);
+  }
+  // Annexes listées en fin de fiche
+  const ia = ls.findIndex(l => /^LISTE DES ANNEXES/i.test(l));
+  if (ia >= 0) for (let i = ia + 1; i < ls.length; i++) {
+    if (/\.pdf$/i.test(ls[i]) && !r.annexes.some(a => a.nom === ls[i])) r.annexes.push({ nom: ls[i], risque: (ls[i + 1] || '').replace(/^Risque concern[ée]\s*:\s*/i, '') });
+  }
+  return r;
+}
+
+return { docxBlocks, lireFichePadoa };
+})();
+
+{
+  // ---------- outils ----------
+  const KEY = 'guardian.pilote.v1';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+  const pad = n => String(n).padStart(2, '0');
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const parseD = s => { if (!s) return null; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const fmt = s => { const d = parseD(s); return d ? d.toLocaleDateString('fr-FR') : '—'; };
+  const days = (a, b) => Math.round((parseD(b) - parseD(a)) / 864e5);
+  const addMonths = (s, m) => { const d = parseD(s); if (!d || !m) return ''; d.setMonth(d.getMonth() + +m); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const eur = n => (+n || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  const clone = o => JSON.parse(JSON.stringify(o));
+
+  const blank = () => ({
+    schema: 1, demo: false,
+    structure: { effectif: {}, spst: {}, inspection: {} },
+    unites: [], personnes: [], materiels: [], risques: [], actions: [], versions: [], obligations: {}, depistage: {}, documents: [],
+  });
+
+  let S;
+  try { S = JSON.parse(localStorage.getItem(KEY)) || null; } catch { S = null; }
+  if (!S || S.schema !== 1) S = blank();
+  S.documents ||= [];
+  let storageOk = true;
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); storageOk = true; } catch { storageOk = false; } };
+
+  const unitName = id => S.unites.find(u => u.id === id)?.nom || 'Unité supprimée';
+  const reg = () => R.regime(S.structure.effectif?.valeur);
+  const nat = () => S.structure.nature || {};
+  const ctx = () => {
+    const n = nat(), st = S.structure, rg = st.regimeJ || 'Privé';
+    return { eff: reg().eff, prive: rg === 'Privé', public: rg.startsWith('Fonction publique'), ert: n.ert !== 'Non', erp: n.erp === 'Oui', cat: +n.erpCat || 0, sommeil: n.sommeil === 'Oui', commune: n.commune === 'Oui', scol: n.scol === 'Oui', eaje: n.eaje === 'Oui', cse: st.cse };
+  };
+  const lastVersion = () => S.versions[S.versions.length - 1];
+
+  // ---------- alertes ----------
+  function echeance(date) {
+    if (!date) return null;
+    const d = days(today(), date);
+    if (d < 0) return { k: 'red', t: `dépassée de ${-d} j` };
+    if (d <= 7) return { k: 'red', t: `dans ${d} j` };
+    if (d <= 30) return { k: 'orange', t: `dans ${d} j` };
+    if (d <= 90) return { k: 'gold', t: `dans ${d} j` };
+    return null;
+  }
+  function nextVerif(m) {
+    if (!m.periode) return { date: '', note: 'Périodicité non renseignée' };
+    if (!m.derniere) return { date: '', note: 'Justificatif manquant : date du dernier contrôle inconnue' };
+    return { date: addMonths(m.derniere, m.periode), note: '' };
+  }
+  function alerts() {
+    const a = [];
+    const r = reg();
+    if (r.eff === null) a.push({ k: 'red', t: 'Effectif applicable non validé : le régime du DUERP ne peut pas être déterminé.', h: '#structure' });
+    const v = lastVersion();
+    if (!v) a.push({ k: 'orange', t: 'Aucune version du DUERP validée.', h: '#versions' });
+    else {
+      const due = addMonths(v.date, 12);
+      const e = echeance(due);
+      if (r.annual && e) a.push({ k: e.k, t: `Mise à jour annuelle obligatoire du DUERP ${e.t} (dernière validation le ${fmt(v.date)}).`, h: '#versions' });
+      if (!r.annual && r.eff && days(due, today()) > 0) a.push({ k: 'gold', t: 'Relecture annuelle recommandée du DUERP (non obligatoire sous 11 salariés).', h: '#versions' });
+      if (v.spst?.etat !== 'Reçu' && v.spst?.etat !== 'Envoyé') a.push({ k: 'orange', t: `Version ${v.num} : transmission au SPST à faire ou non prouvée.`, h: '#versions' });
+    }
+    const fe = S.structure.spst || {}, cx = ctx();
+    if (cx.prive && fe.adhesion && !fe.ficheDate && days(addMonths(fe.adhesion, 12), today()) > 0) a.push({ k: 'orange', t: 'Fiche d’entreprise du SPST non reçue plus d’un an après l’adhésion : la demander au SPST (R. 4624-46 et suivants).', h: '#structure' });
+    if (cx.prive && !fe.adhesion && cx.eff) a.push({ k: 'gold', t: 'Date d’adhésion au SPST non renseignée : impossible de suivre la fiche d’entreprise.', h: '#structure' });
+    if (fe.ficheDate && v && fe.ficheDate > v.date) a.push({ k: 'orange', t: `Fiche d’entreprise du SPST reçue le ${fmt(fe.ficheDate)}, après la V${v.num} du DUERP : vérifier si elle apporte des risques à intégrer.`, h: '#duerp' });
+    if (fe.ficheDate && S.structure.cse === 'Oui' && !fe.ficheCse) a.push({ k: 'gold', t: 'Fiche d’entreprise du SPST : présentation au CSE non tracée.', h: '#structure' });
+    const nt = nat();
+    if (nt.erp === 'Oui' && (!nt.erpType || !nt.erpCat)) a.push({ k: 'orange', t: 'ERP déclaré sans type ou catégorie : les obligations ERP ne peuvent pas être filtrées.', h: '#structure' });
+    if (nt.erp === 'Oui' && nt.avis === 'Défavorable') a.push({ k: 'red', t: 'Dernier avis de la commission de sécurité défavorable : suivre les prescriptions.', h: '#structure' });
+    const crit = S.risques.filter(x => x.statut === 'Présent' && R.cotation(x.G, x.P)?.l === 'critique' && !S.actions.some(ac => ac.risques?.includes(x.id) && ac.etat === 'Efficace'));
+    if (crit.length) a.push({ k: 'red', t: `${crit.length} risque(s) critique(s) sans action jugée efficace.`, h: '#duerp' });
+    const g4 = S.risques.filter(x => +x.G === 4 && !x.revueG4);
+    if (g4.length) a.push({ k: 'red', t: `${g4.length} risque(s) de gravité 4 sans revue motivée.`, h: '#duerp' });
+    const inv = S.risques.filter(x => x.statut === 'À vérifier').length + Object.values(S.depistage).flatMap(o => Object.values(o)).filter(x => x.rep === 'Inconnu').length;
+    if (inv) a.push({ k: 'orange', t: `${inv} point(s) à instruire : une réponse inconnue n’est jamais un risque nul.`, h: '#duerp' });
+    const late = S.actions.filter(x => !R.ACTION_CLOSED.includes(x.etat) && x.echeance && x.echeance < today());
+    if (late.length) a.push({ k: 'red', t: `${late.length} action(s) en retard.`, h: '#actions' });
+    const ctl = S.actions.filter(x => x.etat === 'Réalisée à contrôler').length;
+    if (ctl) a.push({ k: 'orange', t: `${ctl} action(s) réalisée(s) en attente de contrôle d’efficacité.`, h: '#actions' });
+    for (const p of S.personnes) for (const t of p.titres || []) {
+      const e = echeance(t.echeance);
+      if (e) a.push({ k: e.k, t: `${p.prenom} ${p.nom} : ${t.type} ${e.t}.`, h: '#personnel' });
+    }
+    for (const m of S.materiels) {
+      const n = nextVerif(m);
+      if (n.note && m.periode) a.push({ k: 'orange', t: `${m.nom} : ${n.note.toLowerCase()}.`, h: '#materiel' });
+      const e = echeance(n.date);
+      if (e) a.push({ k: e.k, t: `${m.nom} : vérification ${e.t}.`, h: '#materiel' });
+    }
+    const order = { red: 0, orange: 1, gold: 2 };
+    return a.sort((x, y) => order[x.k] - order[y.k]);
+  }
+
+  // ---------- vues ----------
+  const VIEWS = {};
+  const field = (label, name, val, attrs = '') => `<label>${label}<input name="${name}" value="${esc(val)}" ${attrs}></label>`;
+  const area = (label, name, val, rows = 2) => `<label>${label}<textarea name="${name}" rows="${rows}">${esc(val)}</textarea></label>`;
+  const select = (label, name, opts, val, empty = 'À préciser') => `<label>${label}<select name="${name}">${empty !== null ? `<option value="">${empty}</option>` : ''}${opts.map(o => { const [v, t] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}" ${String(v) === String(val ?? '') ? 'selected' : ''}>${esc(t)}</option>`; }).join('')}</select></label>`;
+  const badge = c => c ? `<span class="lvl ${c.l === 'modéré' ? 'mod' : c.l === 'élevé' ? 'ele' : c.l === 'critique' ? 'cri' : 'fai'}">${c.s} · ${c.l}${c.g4 ? ' *' : ''}</span>` : '<span class="lvl none">non coté</span>';
+
+  VIEWS.accueil = () => {
+    const al = alerts(), r = reg(), st = S.structure;
+    const ctrl = S.actions.filter(a => ['Efficace', 'À reprendre'].includes(a.etat));
+    const taux = ctrl.length ? Math.round(100 * ctrl.filter(a => a.etat === 'Efficace').length / ctrl.length) + ' %' : 'non mesuré';
+    const k = [
+      [S.unites.length, 'unités de travail', '#structure'],
+      [S.risques.filter(x => x.statut === 'Présent').length, 'risques évalués', '#duerp'],
+      [S.actions.filter(a => !R.ACTION_CLOSED.includes(a.etat)).length, 'actions ouvertes', '#actions'],
+      [taux, 'efficacité des actions contrôlées', '#actions'],
+    ];
+    return `<section class="hero"><div><p class="eyebrow">${esc(r.label)}</p><h1>${esc(st.nom || 'Nouvelle structure')}</h1>
+      <p>${st.siret ? 'SIRET ' + esc(st.siret) + ' · ' : ''}${esc(st.commune || 'Commune non renseignée')}${st.ape ? ' · APE ' + esc(st.ape) : ''}</p>
+      ${S.unites.length ? '' : '<p class="row"><a class="btn on" href="#structure">Commencer par la fiche structure</a><a class="btn" href="#aide-demarrer">Démarrer en 6 étapes</a></p>'}</div>
+      <div class="kpis">${k.map(([n, l, h]) => `<a href="${h}" class="kpi"><b>${esc(n)}</b><span>${l}</span></a>`).join('')}</div></section>
+      <section><h2>À traiter</h2>${al.length ? `<ul class="alerts">${al.map(x => `<li class="${x.k}"><a href="${x.h}">${esc(x.t)}</a></li>`).join('')}</ul>` : '<p class="ok">Aucune alerte. Pensez à vérifier sur le terrain.</p>'}
+      <p class="small">Les alertes viennent des données saisies. Une donnée absente apparaît comme un point à instruire, jamais comme une conformité.</p></section>`;
+  };
+
+  VIEWS.structure = () => {
+    const st = S.structure, e = st.effectif || {}, r = reg(), n = nat();
+    return `<h1>Fiche structure</h1>
+    <section><h2>Rechercher dans les annuaires</h2>
+      <div class="row"><input id="q-siret" inputmode="numeric" maxlength="14" placeholder="SIRET, 14 chiffres" value="${esc(st.siret)}"><button data-act="siret">Annuaire des entreprises</button></div>
+      <div class="row"><input id="q-commune" placeholder="Code postal ou nom de commune" value="${esc(st.cp || '')}"><button data-act="commune">Annuaire des communes</button></div>
+      <p id="lookup" class="small" role="status">Seul le SIRET ou la commune saisis sont envoyés aux services publics recherche-entreprises.api.gouv.fr et geo.api.gouv.fr. Les données proposées doivent être confirmées.</p><div id="choices"></div></section>
+    <form data-form="structure"><section><h2>Identité</h2><div class="grid">
+      ${field('Raison sociale', 'nom', st.nom)}${field('SIREN', 'siren', st.siren, 'inputmode="numeric" maxlength="9"')}
+      ${field('SIRET de l’établissement', 'siret', st.siret, 'inputmode="numeric" maxlength="14"')}
+      <label>N° TVA intracommunautaire<input name="tva" value="${esc(st.tva)}"><small>Calculé depuis le SIREN. À vérifier sur VIES : toutes les structures ne sont pas assujetties.</small></label>
+      ${field('Code APE / NAF', 'ape', st.ape)}${field('Libellé de l’activité réelle', 'activite', st.activite)}
+      ${field('Adresse', 'adresse', st.adresse)}${field('Code postal', 'cp', st.cp)}${field('Commune', 'commune', st.commune)}
+      ${field('Code INSEE', 'insee', st.insee)}${field('Département', 'dep', st.dep)}${field('Région', 'region', st.region)}
+      ${field('Convention collective', 'cc', st.cc)}${field('IDCC', 'idcc', st.idcc, 'inputmode="numeric" maxlength="4" placeholder="ex. 1486"')}
+      <label>Fiche de la convention (Code du travail numérique)<input name="ccUrl" type="url" value="${esc(st.ccUrl)}" placeholder="https://code.travail.gouv.fr/convention-collective/…"><small>${/^https:\/\/code\.travail\.gouv\.fr\//.test(st.ccUrl || '') ? `<a href="${esc(st.ccUrl)}" target="_blank" rel="noopener noreferrer">Ouvrir la convention</a> · ` : ''}<a href="https://code.travail.gouv.fr/outils/convention-collective" target="_blank" rel="noopener noreferrer">Trouver sa convention collective</a>. La convention dépend de l’activité principale réellement exercée, pas du seul code APE.</small></label>
+      ${field('Horaires collectifs', 'horaires', st.horaires)}
+    </div></section>
+    <section><h2>Effectif applicable</h2><p class="small">Le régime du DUERP dépend de l’effectif de l’entreprise validé par l’employeur. L’annuaire ne donne qu’une tranche ; le nombre de fiches du personnel n’est pas un effectif légal.</p><div class="grid">
+      ${field('Effectif applicable', 'eff_valeur', e.valeur, 'type="number" min="0"')}${field('Date de référence', 'eff_date', e.date, 'type="date"')}
+      ${field('Source ou justificatif', 'eff_source', e.source)}${field('Validé par', 'eff_par', e.par)}
+      ${select('CSE', 'cse', ['Oui', 'Non', 'Non concerné'], st.cse)}
+      ${st.trancheAnnuaire ? `<p class="note">Tranche indiquée par l’annuaire : ${esc(st.trancheAnnuaire)}</p>` : ''}
+    </div><p class="note"><b>Régime :</b> ${esc(r.label)}</p></section>
+    <section><h2>Nature de la structure et des locaux</h2><p class="small">Ces qualités se cumulent : une mairie est à la fois employeur public, lieu de travail, souvent ERP, et autorité de police du maire. Elles déterminent les obligations affichées.</p><div class="grid">
+      ${select('Régime juridique de l’employeur', 'regimeJ', R.REGIMES, st.regimeJ || 'Privé', null)}
+      ${select('Lieu de travail (ERT)', 'n_ert', ['Oui', 'Non'], n.ert || 'Oui', null)}
+      ${select('Établissement recevant du public (ERP)', 'n_erp', ['Oui', 'Non'], n.erp)}
+      ${select('Type d’ERP', 'n_erpType', R.ERP_TYPES, n.erpType)}
+      ${select('Catégorie d’ERP', 'n_erpCat', [1, 2, 3, 4, 5].map(c => [c, c + 'e catégorie']), n.erpCat)}
+      ${select('Locaux à sommeil', 'n_sommeil', ['Oui', 'Non'], n.sommeil)}
+      ${field('Dernière commission de sécurité', 'n_comDate', n.comDate, 'type="date"')}
+      ${select('Avis de la commission', 'n_avis', ['Favorable', 'Défavorable', 'Sans objet'], n.avis)}
+      ${select('Commune (compétences du maire)', 'n_commune', ['Oui', 'Non'], n.commune || 'Non', null)}
+      ${select('École ou établissement scolaire', 'n_scol', ['Oui', 'Non'], n.scol || 'Non', null)}
+      ${select('Accueil du jeune enfant (crèche, multi-accueil)', 'n_eaje', ['Oui', 'Non'], n.eaje || 'Non', null)}
+      ${select('Immeuble de grande hauteur (IGH)', 'n_igh', ['Oui', 'Non'], n.igh)}${select('Installation classée (ICPE)', 'n_icpe', ['Non', 'Déclaration', 'Enregistrement', 'Autorisation', 'Seveso'], n.icpe)}
+    </div>${n.igh === 'Oui' || (n.icpe && n.icpe !== 'Non') ? '<p class="note">IGH et ICPE : obligations propres non intégrées au pilote. À traiter avec un spécialiste et la DREAL.</p>' : ''}</section>
+    <section><h2>Service de prévention et de santé au travail</h2><div class="grid">
+      ${field('Nom du SPST', 'spst_nom', st.spst?.nom)}${field('Adresse du SPST', 'spst_adr', st.spst?.adr)}${field('Téléphone du SPST', 'spst_tel', st.spst?.tel)}
+      ${field('Date d’adhésion au SPST', 'spst_adh', st.spst?.adhesion, 'type="date"')}${field('Fiche d’entreprise reçue le', 'spst_fiche', st.spst?.ficheDate, 'type="date"')}${field('Fiche présentée au CSE le', 'spst_fcse', st.spst?.ficheCse, 'type="date"')}
+      ${field('Fiche d’entreprise : lieu de classement', 'spst_fref', st.spst?.ficheRef)}
+      ${field('Espace adhérent du SPST (adresse web)', 'spst_url', st.spst?.url, 'type="url" placeholder="https://…"')}
+    </div><div class="row"><button type="button" data-act="fiche">Importer la fiche d’entreprise</button>${/^https:\/\//.test(st.spst?.url || '') ? `<a class="btn" href="${esc(st.spst.url)}" target="_blank" rel="noopener noreferrer">Ouvrir l’espace adhérent</a>` : ''}</div>
+    ${(S.ficheImports || []).length ? `<p class="small">Imports de la fiche : ${S.ficheImports.map(i => `${fmt(i.date)} (fiche du ${fmt(i.ficheDate)}, ${i.crees} situation(s) créée(s))`).join(' · ')}</p>` : ''}<p class="small">La fiche d’entreprise est établie par l’équipe pluridisciplinaire du SPST dans l’année qui suit l’adhésion, puis mise à jour. Elle recense les risques et les effectifs exposés : c’est une source pour le DUERP, pas un DUERP. Dans une collectivité, l’équivalent est la fiche des risques professionnels établie par le médecin du travail.</p></section>
+    <section><h2>Contacts à afficher</h2><div class="grid">
+      ${field('Inspection du travail : adresse', 'insp_adr', st.inspection?.adr)}${field('Inspection du travail : téléphone', 'insp_tel', st.inspection?.tel)}${field('Agent de contrôle', 'insp_agent', st.inspection?.agent)}
+    </div><button class="on" type="submit">Enregistrer la fiche</button></section></form>
+    <section><h2>Unités de travail</h2><p class="small">Regrouper les personnes qui partagent des expositions comparables. Une personne peut relever de plusieurs unités.</p>
+      <table class="stack"><thead><tr><th>Unité</th><th>Lieux et tâches</th><th>Personnes</th><th></th></tr></thead><tbody>
+      ${S.unites.map(u => `<tr><td><b>${esc(u.nom)}</b></td><td>${esc(u.desc)}</td><td>${S.personnes.filter(p => p.unites?.includes(u.id)).length}</td><td><button data-act="unit" data-id="${u.id}">Modifier</button></td></tr>`).join('') || '<tr><td colspan="4">Aucune unité.</td></tr>'}
+      </tbody></table><button data-act="unit">+ Ajouter une unité</button></section>`;
+  };
+
+  VIEWS.personnel = () => `<h1>Personnel</h1>
+    <p class="note">Données personnelles : ne saisir que ce qui sert à la prévention. Pour le suivi médical, uniquement les dates et l’avis tel que formulé par le médecin du travail, jamais de diagnostic.</p>
+    <table class="stack"><thead><tr><th>Personne</th><th>Poste et unités</th><th>Titres et échéances</th><th></th></tr></thead><tbody>
+    ${S.personnes.map(p => `<tr><td><b>${esc(p.prenom)} ${esc(p.nom)}</b></td><td>${esc(p.poste)}<br><span class="small">${(p.unites || []).map(unitName).map(esc).join(', ')}</span></td>
+      <td>${(p.titres || []).map(t => { const e = echeance(t.echeance); return `<div>${esc(t.type)}${t.libelle ? ' · ' + esc(t.libelle) : ''} <span class="small">${t.echeance ? 'échéance ' + fmt(t.echeance) : 'sans échéance saisie'}</span>${e ? ` <span class="tag ${e.k}">${e.t}</span>` : ''}</div>`; }).join('') || '<span class="small">Aucun titre</span>'}${p.restrictions ? `<div class="small">Restrictions ou aménagements : ${esc(p.restrictions)}</div>` : ''}</td>
+      <td><button data-act="person" data-id="${p.id}">Modifier</button></td></tr>`).join('') || '<tr><td colspan="4">Aucune personne enregistrée.</td></tr>'}
+    </tbody></table><button data-act="person">+ Ajouter une personne</button>`;
+
+  VIEWS.materiel = () => `<h1>Matériel et vérifications</h1>
+    <p class="note">La prochaine date se calcule depuis la date réelle du dernier contrôle. Sans cette date, GUARDIAN affiche « justificatif manquant » et ne repart jamais de la date de saisie. La périodicité est saisie avec sa source : aucune durée n’est déduite du seul nom du matériel.</p>
+    <table class="stack"><thead><tr><th>Équipement</th><th>Unité</th><th>Dernier contrôle</th><th>Prochain</th><th></th></tr></thead><tbody>
+    ${S.materiels.map(m => { const n = nextVerif(m), e = echeance(n.date); return `<tr><td><b>${esc(m.nom)}</b><br><span class="small">${esc(m.type)} ${m.ident ? '· ' + esc(m.ident) : ''}</span></td><td>${esc(m.unite ? unitName(m.unite) : '—')}</td><td>${fmt(m.derniere)}</td>
+      <td>${n.date ? fmt(n.date) : `<span class="tag orange">${esc(n.note)}</span>`}${e ? ` <span class="tag ${e.k}">${e.t}</span>` : ''}${m.source ? `<br><span class="small">Règle : ${esc(m.source)}</span>` : ''}</td><td><button data-act="mat" data-id="${m.id}">Modifier</button></td></tr>`; }).join('') || '<tr><td colspan="5">Aucun équipement.</td></tr>'}
+    </tbody></table><button data-act="mat">+ Ajouter un équipement</button>`;
+
+  VIEWS.duerp = () => {
+    if (!S.unites.length) return '<h1>Évaluation des risques</h1><p class="note">Créez d’abord les unités de travail dans la <a href="#structure">fiche structure</a>.</p>';
+    return `<h1>Évaluation des risques</h1>
+    <p class="small">Cotation QSE NORD : gravité × probabilité, de 1 à 4 chacune, sur la situation actuelle avec les mesures réellement efficaces. * Toute gravité 4 impose une revue motivée.</p>
+    ${S.unites.map(u => {
+      const rs = S.risques.filter(x => x.unite === u.id).sort((a, b) => (R.cotation(b.G, b.P)?.s || 0) - (R.cotation(a.G, a.P)?.s || 0));
+      const dep = S.depistage[u.id] || {};
+      const done = R.FAMILIES.filter(f => dep[f]?.rep).length;
+      return `<section><div class="head"><h2>${esc(u.nom)}</h2><span class="small">Dépistage : ${done}/${R.FAMILIES.length} familles examinées</span></div>
+        <table class="stack"><thead><tr><th>Situation dangereuse</th><th>Mesures existantes</th><th>Cotation</th><th>Actions</th><th></th></tr></thead><tbody>
+        ${rs.map(x => { const c = R.cotation(x.G, x.P); const acts = S.actions.filter(a => a.risques?.includes(x.id)); return `<tr><td><b>${esc(x.situation)}</b><br><span class="small">${esc(x.famille)} · ${esc(x.statut)}${x.dommage ? ' · ' + esc(x.dommage) : ''}${x.source ? ' · source : ' + esc(x.source) : ''}</span></td>
+          <td>${(x.mesures || []).map(m => `<div>${esc(m.texte)} <span class="tag ${m.etat === 'Vérifié' ? 'green' : m.etat === 'Inconnu' ? 'orange' : m.etat === 'Absent' ? 'red' : 'gold'}">${esc(m.etat)}</span></div>`).join('') || '<span class="small">Aucune</span>'}</td>
+          <td>${x.statut === 'Présent' ? badge(c) : '<span class="lvl none">' + esc(x.statut) + '</span>'}${c?.g4 && !x.revueG4 ? '<br><span class="tag red">revue G4 à faire</span>' : ''}</td>
+          <td>${acts.map(a => `<div class="small">${esc(a.titre)} · ${esc(a.etat)}</div>`).join('') || (c && c.l !== 'faible' ? '<span class="tag orange">aucune action</span>' : '')}</td>
+          <td><button data-act="risk" data-id="${x.id}">Modifier</button></td></tr>`; }).join('') || '<tr><td colspan="5">Aucune situation évaluée.</td></tr>'}
+        </tbody></table><button data-act="screen" data-id="${u.id}">Dépister par familles de dangers</button><button data-act="risk" data-unit="${u.id}">+ Situation hors liste</button></section>`;
+    }).join('')}`;
+  };
+
+  VIEWS.actions = () => {
+    const r = reg();
+    const open = S.actions.filter(a => !R.ACTION_CLOSED.includes(a.etat));
+    const engaged = S.actions.filter(a => !['Refus motivé', 'À arbitrer'].includes(a.etat)).reduce((s, a) => s + (+a.cout || 0), 0);
+    return `<h1>${r.papri ? 'Programme annuel de prévention (PAPRIPACT)' : 'Liste des actions de prévention'}</h1>
+    <p class="small">Plan unique : une action peut traiter plusieurs risques, son coût n’est compté qu’une fois. ${r.papri ? 'Dès 50 salariés, chaque mesure du programme précise conditions d’exécution, indicateur, coût, ressources et calendrier.' : ''}</p>
+    <div class="kpis row3"><div class="kpi"><b>${open.length}</b><span>actions ouvertes</span></div><div class="kpi"><b>${eur(engaged)}</b><span>montant décidé ou engagé</span></div><div class="kpi"><b>${S.actions.filter(a => a.etat === 'Réalisée à contrôler').length}</b><span>à contrôler</span></div></div>
+    <table class="stack"><thead><tr><th>Action</th><th>Risques traités</th><th>Pilote et échéance</th><th>État</th><th></th></tr></thead><tbody>
+    ${S.actions.map(a => { const late = !R.ACTION_CLOSED.includes(a.etat) && a.echeance && a.echeance < today(); return `<tr><td><b>${esc(a.titre)}</b><br><span class="small">${esc(a.principe || 'Principe non précisé')}${a.cout ? ' · ' + eur(a.cout) : ''}${r.papri && !a.indicateur ? ' · <span class="tag orange">indicateur manquant</span>' : ''}</span></td>
+      <td>${(a.risques || []).map(id => S.risques.find(x => x.id === id)).filter(Boolean).map(x => `<div class="small">${esc(unitName(x.unite))} : ${esc(x.situation)}</div>`).join('') || '<span class="small">Aucun</span>'}</td>
+      <td>${esc(a.pilote || 'Pilote à désigner')}<br><span class="small">${fmt(a.echeance)}</span>${late ? ' <span class="tag red">en retard</span>' : ''}</td>
+      <td><span class="tag ${a.etat === 'Efficace' ? 'green' : a.etat === 'À reprendre' ? 'red' : 'gold'}">${esc(a.etat)}</span>${a.controle?.date ? `<br><span class="small">Contrôle le ${fmt(a.controle.date)}</span>` : ''}</td>
+      <td><button data-act="action" data-id="${a.id}">Modifier</button></td></tr>`; }).join('') || '<tr><td colspan="5">Aucune action.</td></tr>'}
+    </tbody></table><button data-act="action">+ Ajouter une action</button><button data-act="csv-actions">Exporter en CSV</button>`;
+  };
+
+  VIEWS.versions = () => {
+    const v = lastVersion();
+    return `<h1>Versions du DUERP</h1>
+    <p class="small">Valider fige une édition : structure, unités, risques, méthode et actions. Toute correction ultérieure crée une nouvelle version liée. Chaque version se conserve 40 ans : exportez régulièrement les données.</p>
+    <section><h2>Brouillon en cours</h2>${v ? diffHTML(v.snap, snapshot()) : '<p>Première version : aucune comparaison possible.</p>'}
+      <div class="row"><a class="btn" href="#edition">Aperçu du brouillon</a><button class="on" data-act="publish">Valider une nouvelle version</button></div></section>
+    <section><h2>Historique</h2><table class="stack"><thead><tr><th>Version</th><th>Validation</th><th>Motif</th><th>Transmission au SPST</th><th></th></tr></thead><tbody>
+    ${S.versions.slice().reverse().map(x => `<tr><td><b>V${x.num}</b></td><td>${fmt(x.date)}<br><span class="small">${esc(x.auteur)}</span></td><td>${esc(x.motif)}</td>
+      <td><span class="tag ${x.spst?.etat === 'Reçu' ? 'green' : x.spst?.etat === 'Envoyé' ? 'gold' : 'orange'}">${esc(x.spst?.etat || 'À transmettre')}</span>${x.spst?.date ? `<br><span class="small">${fmt(x.spst.date)} · ${esc(x.spst.dest)}</span>` : ''}</td>
+      <td><a class="btn" href="#edition-${x.num}">Édition</a><button data-act="spst" data-id="${x.id}">Transmission</button></td></tr>`).join('') || '<tr><td colspan="5">Aucune version validée.</td></tr>'}
+    </tbody></table><p class="small">Un téléchargement ne vaut pas transmission : enregistrez la date, le destinataire et le justificatif.</p></section>`;
+  };
+
+  VIEWS.obligations = () => {
+    const c = ctx(), eff = c.eff;
+    const list = R.OBLIGATIONS.filter(o => R.applies(o, c));
+    const st = id => S.obligations[id] || {};
+    const fait = list.filter(o => st(o.id).etat === 'En place').length;
+    const seuil = o => o.p > 1 ? `dès ${o.p}` : o.p === 1 ? 'dès le 1er salarié' : 'sans seuil d’effectif';
+    const qual = [c.prive ? 'employeur privé' : c.public ? 'employeur public' : 'régime à qualifier', c.ert && 'lieu de travail', c.erp && `ERP${nat().erpType ? ' type ' + nat().erpType : ''}${c.cat ? ', ' + c.cat + 'e catégorie' : ''}`, c.commune && 'commune', c.scol && 'école', c.eaje && 'accueil du jeune enfant'].filter(Boolean).join(' · ');
+    return `<h1>Affichages et documents obligatoires</h1>
+    ${eff === null ? '<p class="note">Validez l’effectif applicable dans la <a href="#structure">fiche structure</a> pour afficher les obligations liées à l’effectif. Les obligations liées aux locaux s’affichent déjà.</p>' : ''}
+    <p class="note">Effectif : <b>${eff ?? 'non validé'}</b> · Profil : <b>${esc(qual)}</b> (<a href="#structure">modifier</a>). ${fait}/${list.length} obligations marquées en place. Liste de travail à vérifier sur Légifrance et Entreprendre Service-Public avant mise en service. Les références marquées « à confirmer » n’ont pas encore été vérifiées article par article.</p>
+    ${!c.prive && !c.public ? '<p class="note">Régime « autre » (association de droit local, établissement public industriel…) : seules les obligations communes sont affichées. Qualifier le régime avec un juriste.</p>' : ''}
+    <div class="row"><a class="btn on" href="#affichage">Générer le kit d’affichage</a></div>
+    ${R.GROUPES.map(g => { const l = list.filter(o => o.g === g); return l.length ? `<section><h2>${esc(g)}</h2>
+    <table class="stack"><thead><tr><th>Obligation</th><th>Référence</th><th>État</th><th>Date, preuve ou motif</th></tr></thead><tbody>
+    ${l.map(o => `<tr data-o="${o.id}"><td><b>${esc(o.lib)}</b><br><span class="small">${esc(o.cat)} · ${seuil(o)}${o.cond ? ' · ' + esc(o.cond) : ''}${o.cse ? ' · si CSE' : ''}</span></td>
+      <td>${esc(o.ref)}${o.confirm ? ' <span class="tag orange">à confirmer</span>' : ''}</td>
+      <td><select data-obl="${o.id}" aria-label="État">${['', 'En place', 'À faire', 'Non applicable motivé'].map(v => `<option ${st(o.id).etat === v ? 'selected' : ''} value="${v}">${v || 'À vérifier'}</option>`).join('')}</select></td>
+      <td><input data-obln="${o.id}" value="${esc(st(o.id).note)}" placeholder="Ex. photo du panneau du 12/01/2027"></td></tr>`).join('')}
+    </tbody></table>${g.startsWith('Commune') ? '<p class="small">Ces obligations relèvent du maire en tant qu’autorité de police et de sauvegarde, pas de l’employeur. Elles sont listées pour que la collectivité ne les oublie pas.</p>' : ''}</section>` : ''; }).join('')}`;
+  };
+
+  VIEWS.documents = () => `<h1>Documents</h1>
+    <p class="note">Registre des documents reçus ou produits : fiche d’entreprise et livret du SPST, annexes, rapports de vérification, statuts, règlement intérieur… Le pilote enregistre la référence et le lieu de classement, <b>pas le fichier lui-même</b>.</p>
+    <table class="stack"><thead><tr><th>Document</th><th>Émetteur</th><th>Date</th><th>Classement et note</th><th></th></tr></thead><tbody>
+    ${[...S.documents].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(d => `<tr><td><b>${esc(d.titre)}</b><br><span class="small">${esc(d.categorie)}</span></td><td>${esc(d.emetteur)}</td><td>${fmt(d.date)}${d.recu ? `<br><span class="small">reçu le ${fmt(d.recu)}</span>` : ''}</td><td>${esc(d.classement || '')}${d.note ? `<br><span class="small">${esc(d.note)}</span>` : ''}</td><td><button data-act="doc" data-id="${d.id}">Modifier</button></td></tr>`).join('') || '<tr><td colspan="5">Aucun document enregistré.</td></tr>'}
+    </tbody></table><div class="row"><button data-act="doc">+ Ajouter un document</button><button data-act="fiche">Importer une fiche d’entreprise</button></div>`;
+
+  VIEWS.donnees = () => `<h1>Données et sauvegarde</h1>
+    <section><p>Ce pilote enregistre les données <b>dans ce navigateur uniquement</b>. Elles ne sont envoyées à aucun serveur et ne sont pas partagées entre postes. ${storageOk ? '' : '<b class="tag red">L’enregistrement local a échoué : exportez maintenant.</b>'}</p>
+      <div class="row"><button class="on" data-act="export">Exporter la sauvegarde JSON</button><label class="btn">Importer une sauvegarde<input type="file" accept=".json,application/json" id="imp" hidden></label></div></section>
+    <section><h2>Démonstration</h2><p>Charge une entreprise fictive de huit salariés (commerce). Remplace les données actuelles après confirmation.</p>
+      <div class="row"><button data-act="demo">Charger la démonstration</button><button data-act="wipe">Tout effacer</button></div></section>`;
+
+  // ---------- versions ----------
+  function snapshot() {
+    return clone({ structure: S.structure, unites: S.unites, risques: S.risques, actions: S.actions, regime: reg() });
+  }
+  function diffHTML(a, b) {
+    const ma = new Map(a.risques.map(x => [x.id, x])), mb = new Map(b.risques.map(x => [x.id, x]));
+    const add = b.risques.filter(x => !ma.has(x.id)), del = a.risques.filter(x => !mb.has(x.id));
+    const chg = b.risques.filter(x => ma.has(x.id)).map(x => {
+      const o = ma.get(x.id), co = R.cotation(o.G, o.P), cn = R.cotation(x.G, x.P), d = [];
+      if ((co?.s || 0) !== (cn?.s || 0)) d.push(`cotation ${co?.s ?? '—'} → ${cn?.s ?? '—'}`);
+      if (o.statut !== x.statut) d.push(`statut ${o.statut} → ${x.statut}`);
+      if (JSON.stringify(o.mesures) !== JSON.stringify(x.mesures)) d.push('mesures modifiées');
+      if (o.situation !== x.situation) d.push('description modifiée');
+      return d.length ? [x, d] : null;
+    }).filter(Boolean);
+    const aa = new Map(a.actions.map(x => [x.id, x]));
+    const acts = b.actions.filter(x => !aa.has(x.id) || aa.get(x.id).etat !== x.etat);
+    const effChg = (a.regime?.eff ?? null) !== (b.regime?.eff ?? null);
+    if (!add.length && !del.length && !chg.length && !acts.length && !effChg) return '<p>Aucun changement depuis la dernière version.</p>';
+    const li = (t, arr, f) => arr.length ? `<h3>${t}</h3><ul>${arr.map(f).join('')}</ul>` : '';
+    return `<div class="diff">${effChg ? `<p><b>Effectif applicable :</b> ${a.regime?.eff ?? '—'} → ${b.regime?.eff ?? '—'}</p>` : ''}
+      ${li('Situations ajoutées', add, x => `<li>${esc(unitName(x.unite))} : ${esc(x.situation)}</li>`)}
+      ${li('Situations retirées', del, x => `<li>${esc(x.situation)}</li>`)}
+      ${li('Situations modifiées', chg, ([x, d]) => `<li>${esc(x.situation)} : ${esc(d.join(', '))}</li>`)}
+      ${li('Actions nouvelles ou changées d’état', acts, x => `<li>${esc(x.titre)} : ${esc(x.etat)}</li>`)}</div>`;
+  }
+
+  // ---------- éditions imprimables ----------
+  function editionHTML(snap, v) {
+    const r = snap.regime, st = snap.structure;
+    const un = id => snap.unites.find(u => u.id === id)?.nom || '—';
+    return `<div class="print-bar"><a class="btn" href="#versions">Retour</a><button class="on" data-act="print">Imprimer ou enregistrer en PDF</button></div>
+    <article class="edition">${v ? '' : '<p class="draft">BROUILLON NON VALIDÉ · ne vaut pas édition du DUERP</p>'}
+      <h1>Document unique d’évaluation des risques professionnels</h1>
+      <p><b>${esc(st.nom || '—')}</b> · SIRET ${esc(st.siret || '—')} · ${esc(st.adresse || '')} ${esc(st.cp || '')} ${esc(st.commune || '')}</p>
+      <p>${v ? `Version ${v.num} validée le ${fmt(v.date)} par ${esc(v.auteur)}. Motif : ${esc(v.motif)}.` : 'Brouillon édité le ' + fmt(today()) + '.'} Effectif applicable : ${r.eff ?? 'non validé'}. ${esc(r.label)}.</p>
+      <h2>Méthode</h2><p>Évaluation de la situation actuelle par unité de travail, avec les mesures réellement en place. Cotation gravité (G) × probabilité (P), de 1 à 4 chacune. Niveaux : 1 à 3 faible, 4 à 6 modéré, 8 et 9 élevé, 12 et 16 critique. Toute gravité 4 fait l’objet d’une revue motivée. Une information inconnue est signalée comme point à instruire.</p>
+      ${snap.unites.map(u => `<h2>${esc(u.nom)}</h2><p class="small">${esc(u.desc)}</p><table><thead><tr><th>Situation dangereuse</th><th>Dommage</th><th>Exposition</th><th>Mesures existantes</th><th>G</th><th>P</th><th>Niveau</th></tr></thead><tbody>
+        ${snap.risques.filter(x => x.unite === u.id).map(x => { const c = R.cotation(x.G, x.P); return `<tr><td>${esc(x.situation)}<br><i>${esc(x.famille)}${x.statut !== 'Présent' ? ' · ' + esc(x.statut) : ''}</i></td><td>${esc(x.dommage)}</td><td>${esc(x.exposition)}</td><td>${(x.mesures || []).map(m => esc(m.texte) + ' (' + esc(m.etat.toLowerCase()) + ')').join('<br>')}</td><td>${esc(x.G || '—')}</td><td>${esc(x.P || '—')}</td><td>${c ? c.s + ' ' + c.l : '—'}</td></tr>`; }).join('') || '<tr><td colspan="7">Aucune situation évaluée.</td></tr>'}
+      </tbody></table>`).join('')}
+      <h2>${r.papri ? 'Programme annuel de prévention des risques professionnels et d’amélioration des conditions de travail' : 'Liste des actions de prévention et de protection'}</h2>
+      <table><thead><tr><th>Action</th><th>Unités et risques</th><th>Pilote</th><th>Échéance</th><th>Coût estimé</th>${r.papri ? '<th>Indicateur</th><th>Ressources</th>' : ''}<th>État</th></tr></thead><tbody>
+      ${snap.actions.filter(a => a.etat !== 'Refus motivé').map(a => `<tr><td>${esc(a.titre)}${a.conditions ? '<br><i>' + esc(a.conditions) + '</i>' : ''}</td><td>${(a.risques || []).map(id => snap.risques.find(x => x.id === id)).filter(Boolean).map(x => esc(un(x.unite)) + ' : ' + esc(x.situation)).join('<br>')}</td><td>${esc(a.pilote)}</td><td>${fmt(a.echeance)}</td><td>${a.cout ? eur(a.cout) : '—'}</td>${r.papri ? `<td>${esc(a.indicateur)}</td><td>${esc(a.ressources)}</td>` : ''}<td>${esc(a.etat)}</td></tr>`).join('') || '<tr><td colspan="8">Aucune action.</td></tr>'}
+      </tbody></table>
+      <section class="avis"><h2>Avis d’accès au document unique</h2><p>Le document unique d’évaluation des risques professionnels de ${esc(st.nom || 'l’entreprise')} est tenu à la disposition des travailleurs, des anciens travailleurs pour les versions en vigueur pendant leur période d’activité, ${st.cse === 'Oui' ? 'des membres du CSE, ' : ''}du service de prévention et de santé au travail, de l’inspection du travail et des autres destinataires prévus par l’article R. 4121-4 du Code du travail.</p><p>Pour le consulter, s’adresser à : ____________________ · Lieu de consultation : ____________________</p><p class="small">Avis à afficher à une place convenable et aisément accessible, au même emplacement que le règlement intérieur s’il existe.</p></section>
+    </article>`;
+  }
+  function affichageHTML() {
+    const st = S.structure, n = v => v ? esc(v) : '<span class="blank">à compléter</span>';
+    return `<div class="print-bar"><a class="btn" href="#obligations">Retour</a><button class="on" data-act="print">Imprimer ou enregistrer en PDF</button></div>
+    <article class="edition kit"><h1>Informations obligatoires</h1><p>${n(st.nom)} · ${n(st.adresse)} ${esc(st.cp || '')} ${esc(st.commune || '')}</p>
+      <div class="cards"><div><h2>Urgences</h2><p class="big">SAMU 15 · Pompiers 18 · Police 17<br>Numéro d’urgence européen 112<br>Urgences par SMS (personnes sourdes ou malentendantes) 114</p></div>
+      <div><h2>Inspection du travail</h2><p>${n(st.inspection?.adr)}<br>Téléphone : ${n(st.inspection?.tel)}<br>Agent de contrôle : ${n(st.inspection?.agent)}</p></div>
+      <div><h2>Service de prévention et de santé au travail</h2><p>${n(st.spst?.nom)}<br>${n(st.spst?.adr)}<br>Téléphone : ${n(st.spst?.tel)}</p></div>
+      <div><h2>Horaires collectifs</h2><p>${n(st.horaires)}</p></div>
+      <div><h2>Convention collective</h2><p>${n(st.cc)}<br>Consultable auprès de : <span class="blank">à compléter</span></p></div>
+      <div><h2>Document unique</h2><p>Consultable auprès de : <span class="blank">à compléter</span></p></div></div>
+      <p class="small">Kit généré par GUARDIAN le ${fmt(today())}. Les autres textes à communiquer (égalité de rémunération, harcèlement, discriminations, congés) figurent dans la liste des obligations. Vérifier chaque mention avant affichage.</p></article>`;
+  }
+
+  // ---------- dialogues ----------
+  const dlg = $('#dlg');
+  function openForm(title, body, onSave, onDelete) {
+    dlg.innerHTML = `<form method="dialog"><h2>${esc(title)}</h2><div class="dbody">${body}</div><p id="derr" class="err" role="alert"></p>
+      <div class="row end">${onDelete ? '<button type="button" data-d="del" class="danger">Supprimer</button>' : ''}<button type="button" data-d="cancel">Annuler</button><button class="on" type="submit">Enregistrer</button></div></form>`;
+    const f = $('form', dlg);
+    f.onsubmit = e => {
+      e.preventDefault();
+      const err = onSave(f);
+      if (err) { $('#derr', dlg).textContent = err; return; }
+      save(); dlg.close(); render();
+    };
+    $('[data-d=cancel]', dlg).onclick = () => dlg.close();
+    if (onDelete) $('[data-d=del]', dlg).onclick = () => { if (confirmBox('Supprimer définitivement cet élément ?')) { onDelete(); save(); dlg.close(); render(); } };
+    dlg.showModal();
+  }
+  const confirmBox = t => window.confirm(t);
+  const val = (f, n) => (f.elements[n]?.value ?? '').trim();
+
+  function unitForm(id) {
+    const u = S.unites.find(x => x.id === id) || {};
+    openForm(id ? 'Unité de travail' : 'Nouvelle unité de travail', field('Nom', 'nom', u.nom, 'required') + area('Lieux, tâches, horaires, situations dégradées', 'desc', u.desc, 3), f => {
+      if (!val(f, 'nom')) return 'Indiquer le nom de l’unité.';
+      if (id) Object.assign(u, { nom: val(f, 'nom'), desc: val(f, 'desc') });
+      else S.unites.push({ id: uid(), nom: val(f, 'nom'), desc: val(f, 'desc') });
+    }, id && (() => {
+      if (S.risques.some(x => x.unite === id)) { alert('Cette unité porte des risques : déplacez-les ou supprimez-les d’abord.'); return; }
+      S.unites = S.unites.filter(x => x.id !== id);
+    }));
+  }
+
+  function personForm(id) {
+    const p = S.personnes.find(x => x.id === id) || { titres: [], unites: [] };
+    const row = t => `<div class="trow"><select name="tt">${R.TITRES.map(x => `<option ${x.t === t.type ? 'selected' : ''}>${esc(x.t)}</option>`).join('')}</select><input name="tl" placeholder="Précision (catégorie, niveau)" value="${esc(t.libelle)}"><input name="td" type="date" value="${esc(t.date)}" aria-label="Date d’obtention"><input name="te" type="date" value="${esc(t.echeance)}" aria-label="Échéance"><button type="button" data-rm>×</button></div>`;
+    openForm(id ? 'Personne' : 'Nouvelle personne', `<div class="grid">${field('Prénom', 'prenom', p.prenom)}${field('Nom', 'nom', p.nom, 'required')}${field('Poste', 'poste', p.poste)}</div>
+      <fieldset><legend>Unités de travail</legend>${S.unites.map(u => `<label class="chk"><input type="checkbox" name="u" value="${u.id}" ${p.unites?.includes(u.id) ? 'checked' : ''}> ${esc(u.nom)}</label>`).join('') || '<span class="small">Aucune unité créée.</span>'}</fieldset>
+      <fieldset><legend>Formations, habilitations, suivi médical</legend><p class="small">Colonnes : type, précision, date d’obtention, échéance. Pour le SST, l’échéance proposée est de 24 mois (référentiel INRS) si elle est laissée vide.</p><div id="titres">${p.titres.map(row).join('')}</div><button type="button" id="addt">+ Ajouter</button></fieldset>
+      ${area('Restrictions ou aménagements, tels que formulés par le médecin du travail', 'restrictions', p.restrictions)}`, f => {
+      if (!val(f, 'nom')) return 'Indiquer le nom.';
+      const titres = $$('.trow', f).map(r => {
+        const t = { id: uid(), type: $('[name=tt]', r).value, libelle: $('[name=tl]', r).value.trim(), date: $('[name=td]', r).value, echeance: $('[name=te]', r).value };
+        const ref = R.TITRES.find(x => x.t === t.type);
+        if (!t.echeance && ref?.months && t.date) t.echeance = addMonths(t.date, ref.months);
+        return t;
+      });
+      const data = { prenom: val(f, 'prenom'), nom: val(f, 'nom'), poste: val(f, 'poste'), unites: $$('[name=u]:checked', f).map(c => c.value), titres, restrictions: val(f, 'restrictions') };
+      if (id) Object.assign(p, data); else S.personnes.push({ id: uid(), ...data });
+    }, id && (() => { S.personnes = S.personnes.filter(x => x.id !== id); }));
+    const box = $('#titres', dlg);
+    $('#addt', dlg).onclick = () => box.insertAdjacentHTML('beforeend', row({}));
+    box.onclick = e => { if (e.target.matches('[data-rm]')) e.target.closest('.trow').remove(); };
+  }
+
+  function matForm(id) {
+    const m = S.materiels.find(x => x.id === id) || {};
+    openForm(id ? 'Équipement' : 'Nouvel équipement', `<div class="grid">${field('Désignation', 'nom', m.nom, 'required')}${field('Famille et sous-type', 'type', m.type)}${field('Identifiant, numéro de série', 'ident', m.ident)}
+      ${select('Unité', 'unite', S.unites.map(u => [u.id, u.nom]), m.unite, 'Aucune')}${field('Date réelle du dernier contrôle', 'derniere', m.derniere, 'type="date"')}${field('Périodicité en mois', 'periode', m.periode, 'type="number" min="1"')}</div>
+      ${field('Règle appliquée et source (texte, contrat, notice)', 'source', m.source)}<p class="small">Ne saisir une périodicité que si sa source est identifiée. Distinguer obligation légale, contrat, notice du fabricant et recommandation.</p>`, f => {
+      if (!val(f, 'nom')) return 'Indiquer la désignation.';
+      const data = { nom: val(f, 'nom'), type: val(f, 'type'), ident: val(f, 'ident'), unite: val(f, 'unite'), derniere: val(f, 'derniere'), periode: val(f, 'periode'), source: val(f, 'source') };
+      if (data.periode && !data.source) return 'Préciser la source de la périodicité.';
+      if (id) Object.assign(m, data); else S.materiels.push({ id: uid(), ...data });
+    }, id && (() => { S.materiels = S.materiels.filter(x => x.id !== id); }));
+  }
+
+  function riskForm(id, unite, famille) {
+    const x = S.risques.find(r => r.id === id) || { unite, famille, statut: 'Présent', mesures: [] };
+    const mrow = m => `<div class="trow m"><input name="mt" placeholder="Mesure en place" value="${esc(m.texte)}"><select name="me">${R.MESURE_ETATS.map(e => `<option ${e === (m.etat || 'Inconnu') ? 'selected' : ''}>${e}</option>`).join('')}</select><button type="button" data-rm>×</button></div>`;
+    openForm(id ? 'Situation dangereuse' : 'Nouvelle situation dangereuse', `<div class="grid">${select('Unité', 'unite', S.unites.map(u => [u.id, u.nom]), x.unite, null)}${select('Famille de dangers', 'famille', [...R.FAMILIES, 'Autre'], x.famille)}</div><p id="ress" class="small"></p>
+      ${area('Situation dangereuse : qui, quelle tâche, quelles circonstances', 'situation', x.situation)}
+      <div class="grid">${field('Dommage raisonnablement envisageable', 'dommage', x.dommage)}${select('Exposition', 'exposition', R.EXPO, x.exposition)}${select('Statut', 'statut', R.RISQUE_STATUTS, x.statut, null)}${select('Source de l’identification', 'source', R.SOURCES, x.source)}</div>
+      <fieldset><legend>Mesures existantes</legend><p class="small">Inconnu : pas de vérification. Partiel : coter le scénario défavorable crédible. Vérifié : présence, usage et efficacité constatés. Une mesure n’est jamais créditée sans vérification.</p><div id="mes">${(x.mesures || []).map(mrow).join('')}</div><button type="button" id="addm">+ Mesure</button></fieldset>
+      <div class="grid">${select('Gravité G', 'G', [1, 2, 3, 4].map(n => [n, n + ' · ' + R.GDESC[n]]), x.G)}${select('Probabilité P', 'P', [1, 2, 3, 4].map(n => [n, n + ' · ' + R.PDESC[n]]), x.P)}</div>
+      <p id="cot" class="note"></p>${area('Justification de la cotation', 'motif', x.motif)}
+      <label class="chk"><input type="checkbox" name="revueG4" ${x.revueG4 ? 'checked' : ''}> Revue motivée de la gravité 4 effectuée</label>`, f => {
+      const d = { unite: val(f, 'unite'), famille: val(f, 'famille'), situation: val(f, 'situation'), dommage: val(f, 'dommage'), exposition: val(f, 'exposition'), statut: val(f, 'statut'), source: val(f, 'source'), G: val(f, 'G'), P: val(f, 'P'), motif: val(f, 'motif'), revueG4: f.elements.revueG4.checked };
+      d.mesures = $$('.trow.m', f).map(r => ({ texte: $('[name=mt]', r).value.trim(), etat: $('[name=me]', r).value })).filter(m => m.texte);
+      if (!d.situation) return 'Décrire la situation dangereuse.';
+      if (d.statut === 'Hors périmètre motivé' && !d.motif) return 'Motiver la mise hors périmètre.';
+      if (+d.G === 4 && d.revueG4 && !d.motif) return 'La revue d’une gravité 4 doit être motivée.';
+      if (id) Object.assign(x, d); else S.risques.push({ id: uid(), ...d });
+    }, id && (() => { S.risques = S.risques.filter(r => r.id !== id); S.actions.forEach(a => a.risques = (a.risques || []).filter(r => r !== id)); }));
+    const box = $('#mes', dlg), f = $('form', dlg);
+    $('#addm', dlg).onclick = () => box.insertAdjacentHTML('beforeend', mrow({}));
+    box.onclick = e => { if (e.target.matches('[data-rm]')) e.target.closest('.trow').remove(); };
+    const upd = () => { const c = R.cotation(f.elements.G.value, f.elements.P.value); $('#cot', dlg).innerHTML = c ? `${badge(c)} ${esc(R.LEVELS[c.l])}${c.g4 ? ' Gravité 4 : revue motivée obligatoire.' : ''}` : 'Laisser vide si l’information manque : la situation restera à instruire.'; };
+    f.elements.G.onchange = f.elements.P.onchange = upd; upd();
+    const ress = () => { const l = R.RESSOURCES[f.elements.famille.value] || []; $('#ress', dlg).innerHTML = l.map(([t, u, n]) => `Ressource : <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>${n ? ' · ' + esc(n) : ''}`).join('<br>'); };
+    f.elements.famille.onchange = ress; ress();
+  }
+
+  function screenForm(uId) {
+    const dep = S.depistage[uId] ||= {};
+    openForm('Dépistage : ' + unitName(uId), `<p class="small">Pour chaque famille : une exposition est-elle possible dans cette unité, y compris pendant l’entretien, les livraisons, les pics d’activité ou en sous-effectif ? « Oui » crée une situation à décrire. « Inconnu » crée un point à instruire. « Non » doit être motivé.</p>
+      ${R.FAMILIES.map((fam, i) => { const d = dep[fam] || {}; return `<div class="scr"><b>${esc(fam)}</b><div class="seg">${['Oui', 'Non', 'Inconnu'].map(r => `<label><input type="radio" name="f${i}" value="${r}" ${d.rep === r ? 'checked' : ''}> ${r}</label>`).join('')}</div><input name="m${i}" placeholder="Motif si non" value="${esc(d.motif)}"></div>`; }).join('')}`, f => {
+      for (const [i, fam] of R.FAMILIES.entries()) {
+        const rep = f.elements['f' + i].value, motif = f.elements['m' + i].value.trim();
+        if (rep === 'Non' && !motif) return `Motiver la réponse « Non » pour : ${fam}.`;
+        const prev = dep[fam]?.rep;
+        dep[fam] = { rep, motif };
+        if (rep === 'Oui' && prev !== 'Oui' && !S.risques.some(x => x.unite === uId && x.famille === fam)) S.risques.push({ id: uid(), unite: uId, famille: fam, situation: fam + ' : situation à décrire', statut: 'À vérifier', mesures: [] });
+      }
+    });
+  }
+
+  function actionForm(id) {
+    const a = S.actions.find(x => x.id === id) || { etat: 'À arbitrer', risques: [], controle: {} };
+    const papri = reg().papri;
+    openForm(id ? 'Action de prévention' : 'Nouvelle action', `${field('Action', 'titre', a.titre, 'required')}
+      <div class="grid">${select('Principe de prévention (L. 4121-2)', 'principe', R.PRINCIPES, a.principe)}${select('État', 'etat', R.ACTION_ETATS, a.etat, null)}
+      ${field('Pilote', 'pilote', a.pilote)}${field('Échéance', 'echeance', a.echeance, 'type="date"')}${field('Coût estimé (€ HT)', 'cout', a.cout, 'type="number" min="0"')}
+      ${field('Indicateur de résultat' + (papri ? ' (requis dès 50)' : ''), 'indicateur', a.indicateur)}${field('Ressources', 'ressources', a.ressources)}</div>
+      ${area('Conditions d’exécution', 'conditions', a.conditions)}
+      <fieldset><legend>Risques traités</legend>${S.unites.map(u => { const rs = S.risques.filter(x => x.unite === u.id); return rs.length ? `<p class="small"><b>${esc(u.nom)}</b></p>` + rs.map(x => `<label class="chk"><input type="checkbox" name="r" value="${x.id}" ${a.risques?.includes(x.id) ? 'checked' : ''}> ${esc(x.situation)}</label>`).join('') : ''; }).join('') || '<span class="small">Aucun risque.</span>'}</fieldset>
+      <fieldset><legend>Preuve et contrôle d’efficacité</legend><div class="grid">${field('Preuve de réalisation', 'preuve', a.preuve)}${field('Date du contrôle', 'cdate', a.controle?.date, 'type="date"')}</div>${area('Résultat observé', 'cres', a.controle?.resultat)}</fieldset>`, f => {
+      const d = { titre: val(f, 'titre'), principe: val(f, 'principe'), etat: val(f, 'etat'), pilote: val(f, 'pilote'), echeance: val(f, 'echeance'), cout: val(f, 'cout'), indicateur: val(f, 'indicateur'), ressources: val(f, 'ressources'), conditions: val(f, 'conditions'), preuve: val(f, 'preuve'), risques: $$('[name=r]:checked', f).map(c => c.value), controle: { date: val(f, 'cdate'), resultat: val(f, 'cres') } };
+      if (!d.titre) return 'Décrire l’action.';
+      if (['Efficace', 'À reprendre'].includes(d.etat) && !(d.controle.date && d.controle.resultat)) return 'Un résultat d’efficacité exige une date de contrôle et le résultat observé.';
+      if (d.etat === 'Refus motivé' && !d.conditions) return 'Motiver le refus dans les conditions d’exécution.';
+      if (['Décidée', 'En cours'].includes(d.etat) && !(d.pilote && d.echeance)) return 'Une action décidée exige un pilote et une échéance.';
+      if (id) Object.assign(a, d); else S.actions.push({ id: uid(), ...d });
+    }, id && (() => { S.actions = S.actions.filter(x => x.id !== id); }));
+  }
+
+  function publishForm() {
+    const r = reg();
+    openForm('Valider une nouvelle version', `<p class="small">La version est figée. Elle ne pourra plus être modifiée : toute correction créera une nouvelle version.</p>
+      ${r.eff === null ? '<p class="err">L’effectif applicable n’est pas validé.</p>' : ''}
+      ${field('Validée par (employeur ou délégataire)', 'auteur', '', 'required')}${select('Motif', 'motif', ['Élaboration initiale', 'Mise à jour annuelle', 'Aménagement important', 'Information nouvelle sur un risque', 'Accident ou incident', 'Correction'], '')}
+      ${area('Consultations et avis (CSE, salariés, SPST), désaccords éventuels', 'consult', '')}`, f => {
+      if (!val(f, 'auteur') || !val(f, 'motif')) return 'Indiquer le validateur et le motif.';
+      if (r.eff === null) return 'Valider d’abord l’effectif applicable dans la fiche structure.';
+      S.versions.push({ id: uid(), num: S.versions.length + 1, date: today(), auteur: val(f, 'auteur'), motif: val(f, 'motif'), consult: val(f, 'consult'), snap: snapshot(), spst: { etat: 'À transmettre' } });
+    });
+  }
+
+  function spstForm(id) {
+    const v = S.versions.find(x => x.id === id), s = v.spst || {};
+    openForm(`Transmission de la V${v.num} au SPST`, `<div class="grid">${select('État', 'etat', ['À transmettre', 'Envoyé', 'Échec', 'Reçu'], s.etat, null)}${field('Date', 'date', s.date, 'type="date"')}${field('Destinataire', 'dest', s.dest || S.structure.spst?.nom)}${field('Justificatif (accusé, courriel)', 'preuve', s.preuve)}</div>`, f => {
+      const d = { etat: val(f, 'etat'), date: val(f, 'date'), dest: val(f, 'dest'), preuve: val(f, 'preuve') };
+      if (d.etat !== 'À transmettre' && !d.date) return 'Indiquer la date.';
+      v.spst = d;
+    });
+  }
+
+  // ---------- fiche d'entreprise : import .docx (Padoa) ou texte collé ----------
+  async function unzipText(buf, name) {
+    const v = new DataView(buf), u8 = new Uint8Array(buf);
+    let e = buf.byteLength - 22;
+    while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+    if (e < 0) throw new Error('Fichier .docx illisible.');
+    let o = v.getUint32(e + 16, true);
+    const n = v.getUint16(e + 10, true), dec = new TextDecoder();
+    for (let i = 0; i < n; i++) {
+      const meth = v.getUint16(o + 10, true), csize = v.getUint32(o + 20, true), fl = v.getUint16(o + 28, true), xl = v.getUint16(o + 30, true), cl = v.getUint16(o + 32, true), loc = v.getUint32(o + 42, true);
+      const fname = dec.decode(u8.subarray(o + 46, o + 46 + fl));
+      if (fname === name) {
+        const start = loc + 30 + v.getUint16(loc + 26, true) + v.getUint16(loc + 28, true), data = u8.subarray(start, start + csize);
+        if (meth === 0) return dec.decode(data);
+        if (meth !== 8 || typeof DecompressionStream === 'undefined') throw new Error('Navigateur trop ancien pour lire ce fichier. Utilisez le copier-coller.');
+        return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+      }
+      o += 46 + fl + xl + cl;
+    }
+    throw new Error('Ce fichier n’est pas un document Word (.docx).');
+  }
+
+  function docForm(id) {
+    const d = S.documents.find(x => x.id === id) || { recu: today() };
+    openForm(id ? 'Document' : 'Nouveau document', `${field('Titre', 'titre', d.titre, 'required')}<div class="grid">${select('Catégorie', 'categorie', R.DOC_CATEGORIES, d.categorie)}${field('Émetteur', 'emetteur', d.emetteur)}${field('Date du document', 'date', d.date, 'type="date"')}${field('Reçu le', 'recu', d.recu, 'type="date"')}</div>${field('Lieu de classement (dossier, lien Drive…)', 'classement', d.classement)}${area('Note', 'note', d.note)}`, f => {
+      const n = Object.fromEntries(['titre', 'categorie', 'emetteur', 'date', 'recu', 'classement', 'note'].map(k => [k, val(f, k)]));
+      if (!n.titre) return 'Indiquer le titre.';
+      if (id) Object.assign(d, n); else S.documents.push({ id: uid(), ...n });
+    }, id && (() => { S.documents = S.documents.filter(x => x.id !== id); }));
+  }
+
+  function ficheForm() {
+    const sp = S.structure.spst || {};
+    const uOpts = extra => [...S.unites.map(u => [u.id, u.nom]), ...(extra ? [['new:' + extra, `Créer l’unité « ${extra} »`]] : [])];
+    openForm('Importer la fiche d’entreprise du SPST', `<p class="small"><b>Fichier Word (.docx) fourni par le SPST</b>, par exemple depuis un espace adhérent Padoa : GUARDIAN lit les risques, les mesures déclarées et les préconisations. <b>Sinon</b>, collez le texte de la fiche. Dans les deux cas, rien n’est créé sans votre validation : les situations arrivent « à vérifier », avec la source « Fiche d’entreprise du SPST ».</p>
+      <label class="btn">Choisir le fichier .docx de la fiche<input type="file" id="fdocx" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></label>
+      <div class="grid">${field('Date de la fiche', 'fdate', sp.ficheDate || today(), 'type="date"')}${S.unites.length ? select('Unité par défaut', 'fu', uOpts(), S.unites[0].id, null) : '<input type="hidden" name="fu" value="new:Ensemble du personnel">'}</div>
+      <details><summary>Ou coller le texte de la fiche</summary>${area('Texte de la fiche d’entreprise', 'ftxt', '', 6)}<button type="button" id="fan">Analyser le texte</button></details>
+      <p class="note small">Une fiche d’entreprise ne doit pas contenir de données médicales individuelles. GUARDIAN ne reprend pas la rubrique « Situations particulières ».</p>
+      <div id="fres"></div>`, f => {
+      const box = $('#fres', f);
+      if (!box.dataset.done) return 'Choisissez le fichier ou analysez le texte collé.';
+      const fd = val(f, 'fdate'); if (!fd) return 'Indiquer la date de la fiche.';
+      const unitOf = v => {
+        if (!v.startsWith('new:')) return v;
+        const nom = v.slice(4); let u = S.unites.find(x => x.nom === nom);
+        if (!u) { u = { id: uid(), nom, desc: 'Créée à l’import de la fiche d’entreprise du SPST.' }; S.unites.push(u); }
+        return u.id;
+      };
+      let n = 0, na = 0;
+      const action = (titre, risques, origine) => { S.actions.push({ id: uid(), titre, principe: '', etat: 'À arbitrer', risques, conditions: `Préconisation du SPST (${origine}, fiche d’entreprise du ${fmt(fd)}).` }); na++; };
+      for (const r of $$('.prop', box).filter(r => $('input.keep', r).checked)) {
+        const situation = $('[name=pt]', r).value.trim(); if (!situation) continue;
+        const id = uid(), mes = JSON.parse(r.dataset.mes || '[]');
+        S.risques.push({ id, unite: unitOf($('[name=pu]', r).value), famille: $('[name=pf]', r)?.value || r.dataset.fam, situation, statut: 'À vérifier', source: 'Fiche d’entreprise du SPST',
+          motif: `Repris de la fiche d’entreprise du SPST du ${fmt(fd)}. Mesures déclarées lors de la visite, à vérifier sur le terrain avant de coter.`, mesures: mes.map(t => ({ texte: t + ' (déclaré dans la fiche d’entreprise)', etat: 'Inconnu' })) });
+        n++;
+        $$('input.reco:checked', r).forEach(c => action(c.value, [id], 'repérage des risques'));
+      }
+      $$('input.preco:checked', box).forEach(c => action(c.value, [], 'conclusion'));
+      const meta = box._meta;
+      S.structure.spst = { ...sp, ficheDate: fd, ...(meta ? { nom: sp.nom || meta.entete.spst, adr: sp.adr || meta.entete.spstAdr, tel: sp.tel || meta.entete.spstTel, matricule: meta.entete.matricule || sp.matricule } : {}) };
+      if (meta && $('#fmaj', box)?.checked) {
+        const st = S.structure, a = meta.admin;
+        if (!st.siret && a.siret) { st.siret = a.siret; st.siren ||= a.siret.slice(0, 9); }
+        if (!st.ape && a.ape) st.ape = a.ape;
+        if (!st.cse && a.cse) st.cse = a.cse === 'Oui' ? 'Oui' : 'Non concerné';
+      }
+      S.documents.push({ id: uid(), titre: box.dataset.fname || 'Fiche d’entreprise', categorie: 'Fiche d’entreprise', emetteur: S.structure.spst.nom || 'SPST', date: fd, recu: today(), note: `${n} situation(s) et ${na} action(s) importées dans GUARDIAN.` });
+      for (const an of meta?.annexes || []) S.documents.push({ id: uid(), titre: an.nom, categorie: 'Annexe de la fiche d’entreprise', emetteur: S.structure.spst.nom || 'SPST', date: fd, recu: today(), note: an.risque ? 'Risque concerné : ' + an.risque : '' });
+      (S.ficheImports ||= []).push({ date: today(), ficheDate: fd, crees: n, actions: na, lus: +box.dataset.lus || 0 });
+      toast(`${n} situation(s) « à vérifier » et ${na} action(s) « à arbitrer » créées. Complétez-les dans DUERP et Actions.`);
+    });
+    const f = $('form', dlg), box = $('#fres', dlg);
+    const ready = () => { box.dataset.done = '1'; $('#derr', dlg).textContent = ''; };
+
+    $('#fan', dlg).onclick = () => {
+      const res = R.analyserFiche(f.elements.ftxt.value), du = f.elements.fu.value;
+      box._meta = null; box.dataset.lus = res.lignes; box.dataset.fname = 'Fiche d’entreprise (texte collé)';
+      if (!res.lignes) { box.innerHTML = '<p class="err">Collez d’abord le texte de la fiche.</p>'; return; }
+      ready();
+      const deja = p => S.risques.some(x => x.famille === p.famille && x.unite === du);
+      box.innerHTML = `<p class="small">${res.lignes} passage(s) lu(s), ${res.propositions.length} proposition(s).${res.effectif !== null ? ` Effectif mentionné dans la fiche : <b>${res.effectif}</b> (effectif validé dans GUARDIAN : ${reg().eff ?? 'non validé'}). Un écart se vérifie, il ne se recopie pas.` : ''}</p>
+        ${res.propositions.map(p => `<div class="prop" data-fam="${esc(p.famille)}"><label class="chk"><input type="checkbox" class="keep" ${deja(p) ? '' : 'checked'}> <b>${esc(p.famille)}</b>${deja(p) ? ' <span class="tag gold">famille déjà évaluée dans cette unité</span>' : ''}</label>
+          <textarea name="pt" rows="2" aria-label="Situation">${esc(p.extrait)}</textarea>${select('Unité', 'pu', uOpts(S.unites.length ? '' : 'Ensemble du personnel'), du, null)}</div>`).join('') || '<p class="note">Aucun passage reconnu. Saisissez les risques de la fiche à la main dans DUERP, avec la source « Fiche d’entreprise du SPST ».</p>'}
+        <p class="small">Une famille absente de la fiche ne veut pas dire « pas de risque » : le dépistage par unité reste à faire.</p>`;
+    };
+
+    $('#fdocx', dlg).onchange = async e => {
+      const file = e.target.files[0]; if (!file) return;
+      let r;
+      try { r = P.lireFichePadoa(P.docxBlocks(await unzipText(await file.arrayBuffer(), 'word/document.xml'))); }
+      catch (err) { box.innerHTML = `<p class="err">${esc(err.message)}</p>`; return; }
+      if (!r.ok) { box.innerHTML = `<p class="err">${esc(r.erreur)}</p>`; return; }
+      box._meta = r; box.dataset.fname = file.name; box.dataset.lus = r.risques.length; ready();
+      if (r.entete.date) f.elements.fdate.value = r.entete.date;
+      const st = S.structure, a = r.admin, eff = reg().eff;
+      const cmp = (lib, fiche, nous) => fiche ? `<tr><td>${lib}</td><td>${esc(fiche)}</td><td>${esc(nous ?? '—')}</td><td>${nous != null && nous !== '' && String(nous) !== String(fiche) ? '<span class="tag orange">écart à vérifier</span>' : ''}</td></tr>` : '';
+      const uNames = [...new Set(r.risques.map(x => x.unite).filter(Boolean))];
+      const defU = n => S.unites.find(u => u.nom.toLowerCase() === n.toLowerCase())?.id || 'new:' + (n || 'Ensemble du personnel');
+      box.innerHTML = `<h3>${esc(file.name)}</h3>
+        <p class="small">${r.entete.creation ? 'Création' : 'Mise à jour'} de fiche d’entreprise du ${fmt(r.entete.date)}${r.entete.spst ? ' · ' + esc(r.entete.spst) : ''}${r.entete.matricule ? ' · matricule adhérent ' + esc(r.entete.matricule) : ''}${r.entete.derniereAMT ? ' · dernière action en milieu de travail le ' + fmt(r.entete.derniereAMT) : ''}</p>
+        <table class="mini"><tr><th>Donnée</th><th>Fiche du SPST</th><th>GUARDIAN</th><th></th></tr>
+          ${cmp('SIRET', a.siret, st.siret)}${cmp('Code APE', a.ape, st.ape)}${cmp('Effectif', a.effectif, eff)}${cmp('CSE', a.cse, st.cse)}${cmp('Convention collective', a.cc, st.cc)}${cmp('DUERP existant', a.duerp, S.versions.length ? 'OUI' : 'NON')}</table>
+        ${/non renseign/i.test(a.cc) ? '<p class="note small">La fiche indique une convention collective « non renseignée » : signalez-la au SPST, elle sert à cibler la prévention.</p>' : ''}
+        <label class="chk"><input type="checkbox" id="fmaj" checked> Compléter les champs vides de la fiche structure (SIRET, APE, CSE). Les champs déjà remplis ne sont jamais écrasés ; l’effectif n’est jamais recopié.</label>
+        <h3>Risques repérés par le SPST (${r.risques.length})</h3>
+        ${r.risques.map(x => `<div class="prop" data-fam="${esc(x.famille)}" data-mes="${esc(JSON.stringify(x.realisees))}">
+          <label class="chk"><input type="checkbox" class="keep" checked> <b>${esc(x.titre)}</b> <span class="small">${esc(x.unite)}${x.exposes ? ' · ' + x.exposes + ' salarié(s)' : ''}</span></label>
+          <div class="grid">${select('Famille', 'pf', [...R.FAMILIES, 'Autre'], x.famille, null)}${select('Unité', 'pu', uOpts(x.unite && !S.unites.some(u => u.nom.toLowerCase() === x.unite.toLowerCase()) ? x.unite : ''), defU(x.unite), null)}</div>
+          <textarea name="pt" rows="3" aria-label="Situation">${esc(x.titre + ' : ' + x.observation)}</textarea>
+          ${x.realisees.length ? `<p class="small"><b>Mesures déclarées</b> (reprises en état « inconnu » tant qu’elles ne sont pas vérifiées) : ${x.realisees.map(esc).join(' · ')}</p>` : ''}
+          ${x.recommandees.map(t => `<label class="chk small"><input type="checkbox" class="reco" value="${esc(t)}" checked> Créer l’action « ${esc(t)} » (à arbitrer)</label>`).join('')}</div>`).join('')}
+        ${r.preconisations.length ? `<h3>Préconisations de la conclusion</h3>${r.preconisations.map(t => `<label class="chk"><input type="checkbox" class="preco" value="${esc(t)}" checked> Créer l’action « ${esc(t)} » (à arbitrer)</label>`).join('')}` : ''}
+        ${r.nonObserves.length ? `<h3>Risques non observés lors de la visite</h3><p class="small">${r.nonObserves.map(esc).join(' · ')}</p><p class="note small">« Non observé » ne veut pas dire « absent » : la fiche précise qu’elle n’est pas exhaustive. Ces familles restent à traiter dans le dépistage de chaque unité.</p>` : ''}
+        ${r.annexes.length ? `<p class="small"><b>Annexes</b> ajoutées au registre des documents : ${r.annexes.map(x => esc(x.nom)).join(' · ')}</p>` : ''}
+        ${r.ignores.map(t => `<p class="note small">${esc(t)}</p>`).join('')}`;
+      if (!uNames.length && !S.unites.length) box.insertAdjacentHTML('afterbegin', '<p class="note small">Aucune unité de travail : l’unité « Ensemble du personnel » sera créée.</p>');
+    };
+  }
+
+  // ---------- annuaires ----------
+  async function lookupSiret() {
+    const s = $('#q-siret').value.replace(/\s/g, ''), out = $('#lookup');
+    if (!R.siretValide(s)) { out.textContent = 'SIRET invalide : 14 chiffres attendus, clé de contrôle incorrecte.'; return; }
+    out.textContent = 'Recherche…';
+    try {
+      const res = await fetch('https://recherche-entreprises.api.gouv.fr/search?q=' + s, { signal: AbortSignal.timeout(9000) });
+      if (!res.ok) throw new Error();
+      const j = await res.json();
+      for (const a of j.results || []) {
+        const e = [a.siege, ...(a.matching_etablissements || [])].find(x => x?.siret === s);
+        if (!e) continue;
+        const prop = { nom: a.nom_complet, siren: a.siren, siret: s, adresse: e.adresse, ape: e.activite_principale || a.activite_principale, cp: e.code_postal, commune: e.libelle_commune, insee: e.commune, trancheAnnuaire: a.tranche_effectif_salarie ? `code ${a.tranche_effectif_salarie}${a.annee_tranche_effectif_salarie ? ' (' + a.annee_tranche_effectif_salarie + ')' : ''}` : '' };
+        $('#choices').innerHTML = `<div class="note"><b>${esc(prop.nom)}</b><br>${esc(prop.adresse)}<br>APE ${esc(prop.ape)} · ${e.siret === a.siege?.siret ? 'siège' : 'établissement secondaire'}<div class="row"><button class="on" data-act="take">Reprendre ces informations</button></div></div>`;
+        $('[data-act=take]').onclick = () => { Object.assign(S.structure, prop, { tva: R.tvaFromSiren(prop.siren) }); save(); render(); toast('Informations reprises. Vérifiez l’activité réelle et validez l’effectif.'); };
+        out.textContent = 'Correspondance exacte trouvée.';
+        return;
+      }
+      out.textContent = 'Aucun établissement avec ce SIRET exact. Saisie manuelle possible.';
+    } catch { out.textContent = 'Service indisponible ou établissement non diffusé. Saisie manuelle possible.'; }
+  }
+  async function lookupCommune() {
+    const q = $('#q-commune').value.trim(), out = $('#lookup');
+    if (q.length < 2) { out.textContent = 'Saisir un code postal ou au moins deux lettres.'; return; }
+    out.textContent = 'Recherche…';
+    const p = /^\d{5}$/.test(q) ? 'codePostal=' + q : 'nom=' + encodeURIComponent(q) + '&boost=population&limit=8';
+    try {
+      const res = await fetch(`https://geo.api.gouv.fr/communes?${p}&fields=nom,code,codesPostaux,departement,region`, { signal: AbortSignal.timeout(9000) });
+      if (!res.ok) throw new Error();
+      const list = await res.json();
+      if (!list.length) { out.textContent = 'Aucune commune trouvée.'; return; }
+      out.textContent = list.length + ' commune(s). Choisissez la bonne.';
+      $('#choices').innerHTML = list.map((c, i) => `<button data-c="${i}">${esc(c.nom)} · ${esc((/^\d{5}$/.test(q) ? q : c.codesPostaux?.[0]) || '')} · ${esc(c.departement?.nom || '')}</button>`).join('');
+      $$('[data-c]').forEach(b => b.onclick = () => {
+        const c = list[+b.dataset.c];
+        Object.assign(S.structure, { commune: c.nom, insee: c.code, cp: /^\d{5}$/.test(q) ? q : (c.codesPostaux?.length === 1 ? c.codesPostaux[0] : S.structure.cp || ''), dep: c.departement ? `${c.departement.code} ${c.departement.nom}` : '', region: c.region?.nom || '' });
+        save(); render(); toast('Commune reprise.');
+      });
+    } catch { out.textContent = 'Service indisponible. Saisie manuelle possible.'; }
+  }
+
+  // ---------- export ----------
+  function download(name, text, type) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type }));
+    a.download = name; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+  const csvCell = v => { v = String(v ?? ''); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  const stamp = () => (S.demo ? 'DEMO_' : '') + today();
+
+  // ---------- aide ----------
+  function matrice() {
+    return `<table class="mini matrice"><tr><th>G \\ P</th>${[1, 2, 3, 4].map(p => `<th>P${p}<br><span class="small">${esc(R.PDESC[p])}</span></th>`).join('')}</tr>
+      ${[4, 3, 2, 1].map(g => `<tr><th>G${g}<br><span class="small">${esc(R.GDESC[g])}</span></th>${[1, 2, 3, 4].map(p => `<td>${badge(R.cotation(g, p))}</td>`).join('')}</tr>`).join('')}</table>`;
+  }
+  function aideHTML(id) {
+    return `<h1>Aide à l’utilisation</h1>
+    <p class="note">Ce guide suit l’ordre de travail conseillé. Le bouton « ? Aide » en haut de chaque écran ouvre la rubrique correspondante.</p>
+    <nav class="toc" aria-label="Sommaire de l’aide">${AIDE.map((x, i) => `<a href="#aide-${x.id}" ${x.id === id ? 'aria-current="true"' : ''}>${i + 1}. ${esc(x.t)}</a>`).join('')}</nav>
+    ${AIDE.map((x, i) => `<section id="a-${x.id}" class="aide"><h2>${i + 1}. ${esc(x.t)}</h2>${x.h.replace('{{MATRICE}}', matrice())}${x.ecran ? `<p><a class="btn" href="#${x.ecran}">Ouvrir l’écran ${esc(NAV.find(n => n[0] === x.ecran)?.[1] || '')}</a></p>` : ''}</section>`).join('')}`;
+  }
+
+  // ---------- rendu ----------
+  const NAV = [['accueil', 'Accueil'], ['structure', 'Structure'], ['personnel', 'Personnel'], ['materiel', 'Matériel'], ['duerp', 'DUERP'], ['actions', 'Actions'], ['versions', 'Versions'], ['obligations', 'Obligations'], ['documents', 'Documents'], ['donnees', 'Données'], ['aide', 'Aide']];
+  function render() {
+    S.documents ||= [];
+    const h = location.hash.slice(1) || 'accueil';
+    const m = h.match(/^edition(?:-(\d+))?$/);
+    let html;
+    if (m) {
+      const v = m[1] ? S.versions.find(x => x.num === +m[1]) : null;
+      html = m[1] && !v ? '<p>Version introuvable.</p>' : editionHTML(v ? v.snap : snapshot(), v);
+    } else if (h === 'affichage') html = affichageHTML();
+    else if (h.startsWith('aide')) html = aideHTML(h.slice(5));
+    else {
+      html = (VIEWS[h] || VIEWS.accueil)();
+      const hp = AIDE.find(x => x.ecran === (VIEWS[h] ? h : 'accueil') && x.id !== 'alertes');
+      if (hp) html = html.replace('<h1>', `<a class="helpbtn" href="#aide-${hp.id}" title="Aide sur cet écran">? Aide</a><h1>`);
+    }
+    $('#nav').innerHTML = NAV.map(([k, t]) => `<a href="#${k}" ${k === h || (h.startsWith('edition') && k === 'versions') || (h === 'affichage' && k === 'obligations') || (h.startsWith('aide') && k === 'aide') ? 'aria-current="page"' : ''}>${t}</a>`).join('');
+    $('#demo').hidden = !S.demo;
+    $('#main').innerHTML = html;
+    $('#nav [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    if (h.startsWith('aide-')) document.getElementById('a-' + h.slice(5))?.scrollIntoView();
+  }
+  let toastT;
+  function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 4000); }
+
+  // ---------- événements ----------
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const id = b.dataset.id, act = b.dataset.act;
+    if (act === 'unit') unitForm(id);
+    else if (act === 'person') personForm(id);
+    else if (act === 'mat') matForm(id);
+    else if (act === 'risk') riskForm(id, b.dataset.unit);
+    else if (act === 'screen') screenForm(id);
+    else if (act === 'action') actionForm(id);
+    else if (act === 'publish') publishForm();
+    else if (act === 'spst') spstForm(id);
+    else if (act === 'fiche') ficheForm();
+    else if (act === 'doc') docForm(id);
+    else if (act === 'siret') lookupSiret();
+    else if (act === 'commune') lookupCommune();
+    else if (act === 'print') window.print();
+    else if (act === 'export') download(`GUARDIAN_${stamp()}.json`, JSON.stringify(S, null, 1), 'application/json');
+    else if (act === 'csv-actions') {
+      const rows = [['Action', 'Principe', 'Pilote', 'Échéance', 'Coût', 'Indicateur', 'État', 'Risques'], ...S.actions.map(a => [a.titre, a.principe, a.pilote, a.echeance, a.cout, a.indicateur, a.etat, (a.risques || []).map(id => S.risques.find(x => x.id === id)?.situation).filter(Boolean).join(' | ')])];
+      download(`GUARDIAN_actions_${stamp()}.csv`, '﻿' + rows.map(r => r.map(csvCell).join(';')).join('\r\n'), 'text/csv');
+    } else if (act === 'demo') { if (confirmBox('Remplacer les données actuelles par la démonstration ?')) { S = DEMO.demoState(uid, today, addMonths); save(); location.hash = 'accueil'; render(); } }
+    else if (act === 'wipe') { if (confirmBox('Effacer toutes les données de ce navigateur ? Exportez d’abord si nécessaire.')) { S = blank(); save(); location.hash = 'accueil'; render(); } }
+  });
+  document.addEventListener('submit', e => {
+    const f = e.target;
+    if (f.dataset.form !== 'structure') return;
+    e.preventDefault();
+    const st = S.structure, v = n => (f.elements[n]?.value ?? '').trim();
+    const siren = v('siren'), siret = v('siret');
+    if (siren && !/^\d{9}$/.test(siren)) return toast('Le SIREN compte 9 chiffres.');
+    if (siret && !R.siretValide(siret)) return toast('SIRET invalide.');
+    if (siret && siren && !siret.startsWith(siren)) return toast('Le SIRET doit commencer par le SIREN.');
+    Object.assign(st, { nom: v('nom'), siren, siret, tva: v('tva') || R.tvaFromSiren(siren), ape: v('ape'), activite: v('activite'), adresse: v('adresse'), cp: v('cp'), commune: v('commune'), insee: v('insee'), dep: v('dep'), region: v('region'), cc: v('cc'), idcc: v('idcc'), ccUrl: v('ccUrl'), horaires: v('horaires'), cse: v('cse') });
+    if (st.idcc && !/^\d{1,4}$/.test(st.idcc)) toast('L’IDCC compte au plus 4 chiffres.');
+    st.effectif = { valeur: v('eff_valeur') === '' ? null : +v('eff_valeur'), date: v('eff_date'), source: v('eff_source'), par: v('eff_par') };
+    if (st.effectif.valeur !== null && !(st.effectif.date && st.effectif.par)) toast('Effectif enregistré. Ajoutez la date et le validateur.');
+    else toast('Fiche enregistrée.');
+    st.spst = { nom: v('spst_nom'), adr: v('spst_adr'), tel: v('spst_tel'), adhesion: v('spst_adh'), ficheDate: v('spst_fiche'), ficheCse: v('spst_fcse'), ficheRef: v('spst_fref'), url: v('spst_url') };
+    st.regimeJ = v('regimeJ') || 'Privé';
+    st.nature = Object.fromEntries(['ert', 'erp', 'erpType', 'erpCat', 'sommeil', 'comDate', 'avis', 'commune', 'scol', 'eaje', 'igh', 'icpe'].map(k => [k, v('n_' + k)]));
+    if (st.nature.erp !== 'Oui') Object.assign(st.nature, { erpType: '', erpCat: '', sommeil: '', comDate: '', avis: '' });
+    st.inspection = { adr: v('insp_adr'), tel: v('insp_tel'), agent: v('insp_agent') };
+    save(); render();
+  });
+  document.addEventListener('change', e => {
+    const t = e.target;
+    if (t.dataset.obl) { (S.obligations[t.dataset.obl] ||= {}).etat = t.value; save(); }
+    if (t.dataset.obln) { (S.obligations[t.dataset.obln] ||= {}).note = t.value; save(); }
+    if (t.id === 'imp' && t.files[0]) {
+      t.files[0].text().then(txt => {
+        let d; try { d = JSON.parse(txt); } catch { return toast('Fichier illisible.'); }
+        if (d?.schema !== 1 || !Array.isArray(d.risques)) return toast('Ce fichier n’est pas une sauvegarde GUARDIAN.');
+        if (confirmBox('Remplacer les données actuelles par cette sauvegarde ?')) { S = { ...blank(), ...d }; save(); location.hash = 'accueil'; render(); toast('Sauvegarde importée.'); }
+      });
+    }
+  });
+  // ---------- application installable ----------
+  let installEvt = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('#install').hidden = false; });
+  window.addEventListener('appinstalled', () => { $('#install').hidden = true; toast('GUARDIAN est installé. Ouvrez-le depuis son icône.'); });
+  $('#install').onclick = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $('#install').hidden = true; };
+  if ('serviceWorker' in navigator && document.querySelector('link[rel=manifest]') && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (navigator.storage?.persist) navigator.storage.persisted().then(ok => ok || navigator.storage.persist()).catch(() => {});
+
+  window.addEventListener('hashchange', () => { render(); if (!location.hash.startsWith('#aide-')) window.scrollTo(0, 0); });
+  render();
+}
+</script>
+</body>
+</html>
