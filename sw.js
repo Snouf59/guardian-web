@@ -1,6 +1,6 @@
 // Service worker GUARDIAN : l'application s'ouvre même sans connexion.
 // Les données ne passent jamais par ici : elles restent dans le stockage local du navigateur.
-const VERSION = '5520e8d42e';
+const VERSION = 'b585622617';
 const CACHE = 'guardian-' + VERSION;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
@@ -25,6 +25,10 @@ self.addEventListener('fetch', e => {
   if (u.origin !== location.origin) return;
   if (u.pathname.endsWith('/version.json')) return;
   // Application : réseau d'abord (pour recevoir les mises à jour), cache si hors connexion.
-  e.respondWith(fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }).then(n => { const copy = n.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return n; })
+  // Ouverture de page : la requête d'origine est transmise telle quelle, pour que la redirection vers l'écran de
+  // connexion du contrôle d'accès (Cloudflare Access) s'affiche quand la session a expiré.
+  const nav = e.request.mode === 'navigate';
+  const req = nav ? e.request : new Request(e.request.url, { cache: 'no-cache', credentials: 'same-origin' });
+  e.respondWith(fetch(req).then(n => { if (n.ok && n.type === 'basic') { const copy = n.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); } return n; })
     .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html'))));
 });
