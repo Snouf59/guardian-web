@@ -1,6 +1,6 @@
 // Service worker GUARDIAN : l'application s'ouvre même sans connexion.
 // Les données ne passent jamais par ici : elles restent dans le stockage local du navigateur.
-const VERSION = 'ccefbf1872';
+const VERSION = '0a6aea5561';
 const CACHE = 'guardian-' + VERSION;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
