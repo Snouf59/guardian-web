@@ -1,6 +1,6 @@
 // Service worker GUARDIAN : l'application s'ouvre même sans connexion.
 // Les données ne passent jamais par ici : elles restent dans le stockage local du navigateur.
-const VERSION = 'bca93451db';
+const VERSION = 'ca55e2238f';
 const CACHE = 'guardian-' + VERSION;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
@@ -23,7 +23,8 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (u.origin !== location.origin) return;
+  if (u.pathname.endsWith('/version.json')) return;
   // Application : réseau d'abord (pour recevoir les mises à jour), cache si hors connexion.
-  e.respondWith(fetch(e.request).then(n => { const copy = n.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return n; })
+  e.respondWith(fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }).then(n => { const copy = n.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return n; })
     .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html'))));
 });
