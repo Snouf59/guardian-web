@@ -222,7 +222,10 @@ def http(url):
 def main():
     ancien = json.loads(SORTIE.read_text(encoding='utf-8')) if SORTIE.exists() else {'items': [], 'archives': []}
     vus = set(ancien.get('archives', []))
-    index = http(BASE).decode('utf-8', 'replace')
+    try:
+        index = http(BASE).decode('utf-8', 'replace')
+    except Exception as e:   # une source indisponible n'empêche pas l'autre
+        print('Journal officiel illisible ce jour :', e); index = ''
     archives = sorted(set(re.findall(r'href="(JORF_(\d{8})-\d{6}\.tar\.gz)"', index)))
     limite = (datetime.date.today() - datetime.timedelta(days=JOURS_RATTRAPAGE)).strftime('%Y%m%d')
     a_lire = [f for f, d in archives if d >= limite and f not in vus]
