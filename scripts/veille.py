@@ -54,7 +54,9 @@ REGLES = [
     (r"jeunes? travailleurs|travaux (dangereux )?reglementes", [], 'a verifier'),
 ]
 FAIBLE = r"code du travail|conditions de travail|travailleurs.*(securite|sante|protection|exposition)|(securite|sante|protection).*travailleurs"
-EXCLU = r"portant nomination|nommant|portant extension|extension d (un )?avenant|convention collective|accord collectif|election|delegation de signature|portant agrement|cessation de fonctions|tableau d avancement|concours|examen professionnel|liste d aptitude|attribution de la medaille|reconnaissance de l etat de catastrophe"
+EXCLU = r"portant nomination|nommant|portant extension|extension d (un )?avenant|convention collective|accord collectif|election|delegation de signature|portant agrement|cessation de fonctions|tableau d avancement|concours|examen professionnel|liste d aptitude|attribution de la medaille|reconnaissance de l etat de catastrophe|recrutements?|indemnite|remuneration|statut particulier|cotisations?|dotations?|compensation en matiere|soldes pour l exercice|compte personnel de formation|formation professionnelle|apprentissage|repartition des sieges|contingent annuel|comites? sociaux|portant creation des formations specialisees|liste des comites"
+# Titres qui relèvent de la prévention mais visent surtout l'indemnisation ou la fonction publique : toujours vérifiés.
+DOUTE = r"allocation|cessation anticipee|fonction publique|fonctionnaires|agents publics|formations? specialisees? en matiere de sante"
 NATURES = {'LOI': 'Loi', 'ORDONNANCE': 'Ordonnance', 'DECRET': 'Décret', 'ARRETE': 'Arrêté', 'DECISION': 'Décision', 'CIRCULAIRE': 'Circulaire', 'AVIS': 'Avis', 'INSTRUCTION': 'Instruction'}
 NORMATIF = {'LOI', 'ORDONNANCE', 'DECRET', 'ARRETE'}
 
@@ -80,7 +82,7 @@ def classer(titre, nature, nor=''):
             conf = 'a verifier'
         else:
             return None
-    if nature not in NORMATIF:
+    if nature not in NORMATIF or re.search(DOUTE, t):
         conf = 'a verifier'
     return sorted(fams), conf
 
@@ -117,7 +119,7 @@ def entree(t):
     ref = re.split(r"\s+(?:relati(?:f|ve)s?|portant|modifiant|fixant|pris|pour|sur|complétant|révisant|approuvant|instituant|abrogeant)\b", t['titre'], maxsplit=1)[0][:140]
     return {'id': 'jorf:' + t['id'], 'ref': ref, 'titre': t['titre'][:400], 'date': t['date'], 'nature': nature,
             'url': f"https://www.legifrance.gouv.fr/jorf/id/{t['id']}", 'familles': fams,
-            'confiance': 'haute' if conf == 'haute' else 'à vérifier', 'nor': t['nor']}
+            'confiance': 'haute' if conf == 'haute' else 'à vérifier', 'nor': t['nor'], 'brut': t['nature']}
 
 
 def http(url):
@@ -139,7 +141,13 @@ def main():
     archives = sorted(set(re.findall(r'href="(JORF_(\d{8})-\d{6}\.tar\.gz)"', index)))
     limite = (datetime.date.today() - datetime.timedelta(days=JOURS_RATTRAPAGE)).strftime('%Y%m%d')
     a_lire = [f for f, d in archives if d >= limite and f not in vus]
-    items = {x['id']: x for x in ancien.get('items', [])}
+    # Les textes déjà retenus sont reclassés à chaque passage : une règle corrigée s'applique aussi au passé.
+    items = {}
+    for x in ancien.get('items', []):
+        brut = x.get('brut') or sans_accents(x.get('titre', '')).split(' ')[0].upper()
+        e = entree({'id': x['id'].replace('jorf:', ''), 'nature': brut, 'nor': x.get('nor', ''), 'titre': x.get('titre', ''), 'date': x.get('date', '')})
+        if e:
+            items[e['id']] = e
     lus = 0
     for f in a_lire:
         try:
@@ -155,7 +163,7 @@ def main():
     seuil = (datetime.date.today() - datetime.timedelta(days=GARDER_JOURS)).isoformat()
     garde = sorted((x for x in items.values() if (x.get('date') or '9999') >= seuil), key=lambda x: x.get('date', ''), reverse=True)
     sortie = {'maj': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
-              'source': 'Journal officiel, données ouvertes de la DILA (licence ouverte)',
+              'source': 'Journal officiel, données ouvertes de la DILA (licence ouverte)', 'depuis': seuil,
               'archives': sorted(v for v in vus if v[5:13] >= limite)[-120:], 'items': garde}
     SORTIE.write_text(json.dumps(sortie, ensure_ascii=False, indent=1), encoding='utf-8')
     print(f'{lus} archive(s) lue(s), {len(garde)} texte(s) retenu(s), dont {sum(x["confiance"] == "haute" for x in garde)} en confiance haute.')
