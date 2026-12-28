@@ -1,0 +1,33 @@
+# Veille réglementaire automatique de GUARDIAN : chaque matin, lecture du Journal officiel
+# (données ouvertes de la DILA) et mise à jour de veille.json, lu par l'application.
+# Aucune clé ni donnée client : seulement des textes publics.
+name: Veille réglementaire
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/veille.yml', 'scripts/veille.py']
+permissions:
+  contents: write
+concurrency:
+  group: veille
+  cancel-in-progress: false
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lire le Journal officiel
+        run: python3 scripts/veille.py veille.json
+      - name: Publier veille.json
+        run: |
+          git config user.name "QSE NORD veille"
+          git config user.email "noreply@github.com"
+          git add veille.json
+          if git diff --cached --quiet; then echo "Rien de nouveau."; exit 0; fi
+          git commit -m "Veille réglementaire du $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && exit 0; sleep 10; done
+          exit 1
